@@ -1,11 +1,10 @@
 {
-  "name": "MitSamtykke 6.1",
+  "name": "MitSamtykke 7.0",
   "short_name": "MitSamtykke",
-  "start_url": "./",
+  "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#21152d",
-  "theme_color": "#21152d",
-  "description": "MitSamtykke – konceptprototype",
+  "background_color": "#fbf8f6",
+  "theme_color": "#251b2d",
   "icons": [
     {
       "src": "icon.svg",
