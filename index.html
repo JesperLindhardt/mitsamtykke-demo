@@ -1,32 +1,104 @@
 <!doctype html>
-<html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#251b2d"><meta name="description" content="MitSamtykke – respekt, frivillighed og tydelighed.">
+<html lang="da">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#251b2d">
+<title>MitSamtykke 7.1</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
-<title>MitSamtykke 7.0</title></head><body>
-<header class="top"><a class="brand" href="#" onclick="go('home');return false"><span class="mark">M</span><span>MitSamtykke<small>Respekt · Frivillighed · Tydelighed</small></span></a><button class="menu" onclick="toggleNav()" aria-label="Åbn menu">☰</button><nav id="nav"><button class="active" data-page="home" onclick="go('home')">Forside</button><button data-page="ordinary" onclick="go('ordinary')">Almindeligt samtykke</button><button data-page="boundaries" onclick="go('boundaries')">Mine grænser</button><button data-page="archive" onclick="go('archive')">Mit arkiv</button><button data-page="sos" onclick="go('sos')">SOS</button><button data-page="profile" onclick="go('profile')">Min profil</button></nav></header>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" onclick="showPage('home');return false"><span class="mark">M</span><span>MitSamtykke<small>RESPEKT · FRIVILLIGHED · TYDELIGHED</small></span></a>
+  <button class="menu" onclick="toggleMenu()">☰</button>
+  <nav id="nav">
+    <button class="active" data-page="home" onclick="showPage('home')">Forside</button>
+    <button data-page="create" onclick="showPage('create')">Opret samtykke</button>
+    <button data-page="boundaries" onclick="showPage('boundaries')">Mine grænser</button>
+    <button data-page="archive" onclick="showPage('archive')">Mit arkiv</button>
+    <button data-page="intimate" onclick="showPage('intimate')">Intimt 18+</button>
+    <button data-page="sos" onclick="showPage('sos')">SOS</button>
+    <button data-page="profile" onclick="showPage('profile')">Min profil</button>
+  </nav>
+</header>
 <main>
-<section id="home" class="page show"><div class="hero"><div class="eyebrow">ET TRYGT STED AT STARTE</div><h1>Det skal være trygt<br>at sige <em>ja</em>.<br>Og trygt at sige <em>nej</em>.</h1><p>MitSamtykke hjælper mennesker med at tale tydeligt om aftaler, ønsker og grænser. Et samtykke er frivilligt, konkret og kan altid trækkes tilbage.</p><div class="actions"><button class="primary" onclick="go('ordinary')">Opret almindeligt samtykke <span>→</span></button><button class="quiet" onclick="go('boundaries')">Se mine grænser</button></div><div class="note">En aftale erstatter aldrig dialog. Spørg, lyt og respekter et nej.</div></div>
-<div class="grid tiles"><article class="tile featured" onclick="go('ordinary')"><div class="icon">✓</div><h2>Almindeligt samtykke</h2><p>Lav en tydelig aftale om en aktivitet, et billede, en tilladelse eller en anden konkret situation.</p><span class="link">Kom i gang →</span></article>
-<article class="tile intimate" onclick="go('intimate')"><div class="pill">KUN VOKSNE · 18+</div><div class="icon">♡</div><h2>Intimt samtykke</h2><p>Et særskilt område med fokus på respekt, frivillighed, tydelighed og egne grænser.</p><span class="link">Læs om Intimt 18+ →</span></article>
-<article class="tile" onclick="go('boundaries')"><div class="icon">◈</div><h2>Mine grænser</h2><p>Sæt ord på dine personlige grænser og det, der får dig til at føle dig tryg.</p><span class="link">Administrér grænser →</span></article>
-<article class="tile" onclick="go('org')"><div class="icon">⌂</div><h2>Organisationer</h2><p>En konceptvisning af samtykker for skoler, foreninger og virksomheder.</p><span class="link">Se organisationsprofil →</span></article>
-<article class="tile" onclick="go('archive')"><div class="icon">▤</div><h2>Mit arkiv</h2><p>Se de demo-aftaler, du har oprettet på denne enhed.</p><span class="link">Åbn arkiv →</span></article>
-<article class="tile sosTile" onclick="go('sos')"><div class="icon">✚</div><h2>MitSamtykke SOS</h2><p>Find hjælp og relevante steder at henvende dig, hvis dine grænser er overskredet.</p><span class="link">Find hjælp →</span></article></div>
-<div class="banner"><strong>Et samtykke er aldrig et fripas.</strong><span>Det kan altid ændres eller trækkes tilbage – også efter en aftale er indgået.</span></div></section>
+<section id="home" class="page show">
+  <div class="hero"><div class="eyebrow">ET TRYGT STED AT STARTE</div>
+    <h1>Det skal være trygt<br>at sige <em>ja</em>.<br>Og trygt at sige <em>nej</em>.</h1>
+    <p>MitSamtykke hjælper mennesker med at tale tydeligt om aftaler, ønsker og grænser. Et samtykke er frivilligt, konkret og kan altid trækkes tilbage.</p>
+    <div class="actions"><button class="primary" onclick="showPage('create')">Opret almindeligt samtykke →</button><button class="quiet" onclick="showPage('boundaries')">Se mine grænser</button></div>
+    <small>En aftale erstatter aldrig dialog. Spørg, lyt og respekter et nej.</small>
+  </div>
+  <div class="grid">
+    <article class="tile featured" onclick="showPage('create')"><b class="symbol">✓</b><h2>Almindeligt samtykke</h2><p>Lav en tydelig aftale om en aktivitet, et billede, en tilladelse eller en anden konkret situation.</p><span>Kom i gang →</span></article>
+    <article class="tile dark" onclick="showPage('intimate')"><b class="pill">KUN VOKSNE · 18+</b><b class="symbol">♡</b><h2>Intimt samtykke</h2><p>Et særskilt område med fokus på respekt, frivillighed, tydelighed og egne grænser.</p><span>Læs om Intimt 18+ →</span></article>
+    <article class="tile" onclick="showPage('boundaries')"><b class="symbol">◈</b><h2>Mine grænser</h2><p>Sæt ord på dine personlige grænser og det, der får dig til at føle dig tryg.</p><span>Administrér grænser →</span></article>
+    <article class="tile" onclick="showPage('org')"><b class="symbol">⌂</b><h2>Organisationer</h2><p>Konceptvisning til skoler, foreninger og virksomheder.</p><span>Se organisationsprofil →</span></article>
+    <article class="tile" onclick="showPage('archive')"><b class="symbol">▤</b><h2>Mit arkiv</h2><p>Se demo-aftaler og deres status på denne enhed.</p><span>Åbn arkiv →</span></article>
+    <article class="tile sos" onclick="showPage('sos')"><b class="symbol">✚</b><h2>MitSamtykke SOS</h2><p>Find hjælp, hvis dine grænser er blevet overskredet.</p><span>Find hjælp →</span></article>
+  </div>
+  <div class="banner"><strong>Et samtykke er aldrig et fripas.</strong> Det kan altid ændres eller trækkes tilbage – også efter en aftale er indgået.</div>
+</section>
 
-<section id="ordinary" class="page"><div class="sectionHead"><div class="eyebrow">DET ALMINDELIGE SAMTYKKE</div><h1>Lav en tydelig aftale</h1><p>Beskriv præcist, hvad der spørges om. Modtageren skal have mulighed for at sige ja, nej eller bede om ændringer.</p></div><div class="panel form"><label>Hvem spørger du? <input id="oRecipient" placeholder="Navn eller bruger-ID"></label><label>Hvad handler aftalen om? <select id="oType"><option>En aktivitet eller deltagelse</option><option>Foto eller video</option><option>Deling eller offentliggørelse</option><option>En tilladelse</option><option>Andet</option></select></label><label>Beskriv aftalen konkret<textarea id="oDetail" rows="4" placeholder="Hvad skal der ske, hvor og hvornår? Hvad må materialet bruges til?"></textarea></label><label>Eventuelle betingelser eller begrænsninger<textarea id="oLimits" rows="3" placeholder="Skriv fx hvor længe tilladelsen gælder, eller hvad der ikke er tilladt."></textarea></label><label class="check"><input type="checkbox" id="oVoluntary"> Jeg bekræfter, at anmodningen gives uden pres, og at modtageren frit kan afslå.</label><button class="primary" onclick="createConsent('ordinary')">Opret demo-anmodning →</button><p class="muted small">Demo: Der sendes ikke en rigtig anmodning. Modtagerens identitet eller godkendelse verificeres ikke.</p></div></section>
+<section id="create" class="page">
+  <div class="heading"><div class="eyebrow">ALMINDELIGT SAMTYKKE</div><h1>Opret en tydelig aftale</h1><p>Vælg modtager, beskriv aftalen, og lad modtageren tage stilling uden pres.</p></div>
+  <div class="panel">
+    <div class="step"><span>1</span><div><h2>Hvem skal modtage anmodningen?</h2><p>Find en bruger via bruger-ID, eller send en invitation via e-mail.</p></div></div>
+    <div class="choice"><button id="tabUser" class="choiceBtn selected" onclick="setRecipientMode('user')">Find bruger-ID</button><button id="tabEmail" class="choiceBtn" onclick="setRecipientMode('email')">Send via e-mail</button></div>
+    <div id="userMode">
+      <label>Modtagerens bruger-ID<input id="recipientId" placeholder="Fx MS-1042" oninput="lookupUser()"></label>
+      <div id="userCard" class="userCard muted">Indtast et demo-bruger-ID for at se en eksempelprofil.</div>
+      <p class="hint">Demo-profiler: <button class="textBtn" onclick="fillDemo('MS-1042')">MS-1042</button> eller <button class="textBtn" onclick="fillDemo('MS-2088')">MS-2088</button>.</p>
+    </div>
+    <div id="emailMode" class="hidden">
+      <label>Modtagerens e-mailadresse<input id="recipientEmail" type="email" placeholder="navn@eksempel.dk"></label>
+      <div class="notice">Modtageren skal kunne læse hele aftalen og aktivt acceptere eller afvise. I denne prototype vises e-mailforløbet som en demo – rigtig sikker afsendelse og godkendelse kræver en serverløsning.</div>
+    </div>
+    <hr>
+    <div class="step"><span>2</span><div><h2>Hvad handler aftalen om?</h2><p>Vær så konkret som muligt.</p></div></div>
+    <label>Type<select id="kind"><option>Foto eller video</option><option>Deling eller offentliggørelse</option><option>Aktivitet eller deltagelse</option><option>En tilladelse</option><option>Andet</option></select></label>
+    <label>Beskriv aftalen<textarea id="details" rows="4" placeholder="Hvad gives der konkret tilladelse til? Hvor, hvornår og til hvilket formål?"></textarea></label>
+    <label>Eventuelle betingelser eller begrænsninger <span class="optional">(valgfrit)</span><textarea id="limits" rows="3" placeholder="Fx hvor længe tilladelsen gælder, eller hvad materialet ikke må bruges til."></textarea></label>
+    <label class="check"><input type="checkbox" id="voluntary"> Jeg bekræfter, at anmodningen gives uden pres, og at modtageren frit kan afslå.</label>
+    <button class="primary" onclick="createRequest()">Opret demo-anmodning →</button>
+    <p class="hint">Du får vist næste trin. Der sendes ikke en rigtig anmodning fra denne prototype.</p>
+  </div>
+</section>
 
-<section id="intimate" class="page"><div class="intimateHero"><div class="pill">SEPARAT VOKSENOMRÅDE · 18+</div><h1>Intimt samtykke</h1><p>Sex handler om Respekt, frivillighed, tydelighed og retten til selv at bestemme.</p></div><div id="ageGate" class="panel"><h2>Før du fortsætter</h2><p>Dette område er kun for personer på 18 år eller derover.</p><label class="check"><input type="checkbox" id="ageCheck"> Jeg bekræfter, at jeg er fyldt 18 år.</label><button class="primary" onclick="enterIntimate()">Fortsæt til Intimt 18+</button><p class="muted small">Dette er alene en demo-bekræftelse – ikke en alderskontrol eller MitID-verifikation.</p></div>
-<div id="intimateForm" class="panel form hidden"><h2>En konkret og frivillig aftale</h2><p class="muted">Tal sammen først. Vælg kun det, I faktisk har talt om. Et ja til én ting er ikke et ja til noget andet.</p><label>Hvem spørger du? <input id="iRecipient" placeholder="Navn eller bruger-ID"></label><h3>Hvad ønsker I konkret at give samtykke til?</h3><div class="checks"><label><input type="checkbox" value="Kys og nærhed"> Kys og nærhed</label><label><input type="checkbox" value="Berøring"> Berøring</label><label><input type="checkbox" value="At klæde sig af"> At klæde sig af</label><label><input type="checkbox" value="Seksuel aktivitet"> Seksuel aktivitet</label><label><input type="checkbox" value="Brug af billeder eller video"> Brug af billeder eller video</label><label><input type="checkbox" value="Andet – aftales særskilt"> Andet – aftales særskilt</label></div><label>Hvad er ikke okay? <textarea id="iNo" rows="3" placeholder="Beskriv tydeligt grænser og ting, der ikke er accepteret."></textarea></label><label>Hvad skal få jer til at stoppe eller holde pause? <textarea id="iStop" rows="2" placeholder="Fx et stopord, et signal eller hvis en af jer bliver usikker."></textarea></label><label class="check"><input type="checkbox" id="iVoluntary"> Jeg bekræfter, at dette er frivilligt, konkret og uden pres.</label><button class="primary" onclick="createConsent('intimate')">Opret demo-aftale →</button><div class="notice">Samtykke kan trækkes tilbage når som helst. Fortsæt med at kommunikere undervejs. Tavshed, passivitet eller tidligere samtykke er ikke automatisk et ja.</div></div></section>
+<section id="approval" class="page">
+  <div class="heading"><div class="eyebrow">MODTAGERENS VISNING</div><h1>Gennemgå anmodningen</h1><p>Modtageren skal kunne forstå præcis, hvad der bliver spurgt om.</p></div>
+  <div class="panel" id="approvalContent"></div>
+</section>
 
-<section id="boundaries" class="page"><div class="sectionHead"><div class="eyebrow">DIN TRYGHED</div><h1>Mine grænser</h1><p>Du bestemmer selv, hvad du vil dele. Brug felterne som støtte til at sætte ord på dine behov.</p></div><div class="panel form"><label>Det får mig til at føle mig tryg<textarea id="bSafe" rows="3" placeholder="Fx tydelig information, tid til at tænke, mulighed for at sige nej."></textarea></label><label>Det er mine grænser<textarea id="bLimits" rows="3" placeholder="Hvad ønsker du ikke? Hvad skal andre respektere?"></textarea></label><label>Sådan kan andre bedst spørge mig<textarea id="bAsk" rows="2" placeholder="Fx spørg i god tid og uden pres."></textarea></label><button class="primary" onclick="saveBoundaries()">Gem mine grænser på denne enhed</button><p class="muted small">Oplysningerne gemmes kun lokalt i denne browser i demoen.</p></div></section>
+<section id="boundaries" class="page">
+  <div class="heading"><div class="eyebrow">DIN TRYGHED</div><h1>Mine grænser</h1><p>Brug felterne som støtte til at sætte ord på dine behov. Du bestemmer selv, hvad du vil dele.</p></div>
+  <div class="panel"><label>Det får mig til at føle mig tryg<textarea id="safe" rows="3"></textarea></label><label>Det er mine grænser<textarea id="myLimits" rows="3"></textarea></label><label>Sådan kan andre bedst spørge mig<textarea id="howAsk" rows="2"></textarea></label><button class="primary" onclick="saveBoundaries()">Gem mine grænser</button></div>
+</section>
 
-<section id="org" class="page"><div class="sectionHead"><div class="eyebrow">SKOLE · FORENING · VIRKSOMHED</div><h1>Organisationsprofil</h1><p>Konceptvisning til organisationer, der ønsker tydelige tilladelser og ansvarlig håndtering af samtykker.</p></div><div class="panel form"><label>Organisationens navn<input id="orgName" placeholder="Fx Søndervang Skole"></label><label>Organisationstype<select id="orgType"><option>Skole eller institution</option><option>Forening</option><option>Virksomhed</option><option>Andet</option></select></label><label>Hvad skal der spørges om?<textarea id="orgDetail" rows="3" placeholder="Fx deltagelse i aktivitet, foto eller video."></textarea></label><button class="primary" onclick="createConsent('organization')">Opret demo-anmodning →</button><div class="notice">Logo, officiel organisationsidentitet, QR-anmodninger og værgefunktioner er planlagte funktioner – ikke aktive integrationer i denne prototype.</div></div></section>
+<section id="archive" class="page">
+  <div class="heading"><div class="eyebrow">DIT OVERBLIK</div><h1>Mit arkiv</h1><p>Demo-anmodninger, modtagere og status gemmes lokalt i denne browser.</p></div>
+  <div id="records" class="records"></div><button class="outline danger" onclick="clearArchive()">Slet demoarkiv</button>
+</section>
 
-<section id="archive" class="page"><div class="sectionHead"><div class="eyebrow">DIT OVERBLIK</div><h1>Mit arkiv</h1><p>Demo-aftaler oprettet i denne browser vises her.</p></div><div id="records" class="records"></div><button class="dangerBtn" onclick="clearArchive()">Slet demoarkiv på denne enhed</button><p class="muted small">Dette er ikke et sikkert juridisk arkiv eller dokumentation for identitet eller samtykke.</p></section>
+<section id="intimate" class="page">
+  <div class="intimateHero"><span class="pill">SEPARAT VOKSENOMRÅDE · 18+</span><h1>Intimt samtykke</h1><p>Respekt, frivillighed, tydelighed og retten til selv at bestemme.</p></div>
+  <div id="ageGate" class="panel"><h2>Før du fortsætter</h2><p>Dette område er kun for personer på 18 år eller derover.</p><label class="check"><input type="checkbox" id="ageCheck"> Jeg bekræfter, at jeg er fyldt 18 år.</label><button class="primary" onclick="enterIntimate()">Fortsæt</button><p class="hint">Demo-bekræftelse – ikke MitID eller reel alderskontrol.</p></div>
+  <div id="intimateForm" class="panel hidden"><h2>En konkret og frivillig aftale</h2><p class="hint">Et ja til én ting er ikke et ja til noget andet. Samtykke kan altid trækkes tilbage.</p><label>Hvem spørger du?<input id="intimateRecipient" placeholder="Navn eller bruger-ID"></label><div class="checks"><label><input type="checkbox" value="Kys og nærhed"> Kys og nærhed</label><label><input type="checkbox" value="Berøring"> Berøring</label><label><input type="checkbox" value="Seksuel aktivitet"> Seksuel aktivitet</label><label><input type="checkbox" value="Billeder eller video"> Billeder eller video</label></div><label>Hvad er ikke okay?<textarea id="intimateLimits" rows="3"></textarea></label><label class="check"><input type="checkbox" id="intimateVoluntary"> Jeg bekræfter, at dette er frivilligt og uden pres.</label><button class="primary" onclick="saveIntimate()">Gem demo-aftale</button></div>
+</section>
 
-<section id="profile" class="page"><div class="sectionHead"><div class="eyebrow">DIN PROFIL</div><h1>Min profil</h1><p>En enkel profilvisning til afprøvning af konceptet.</p></div><div class="panel form"><label>Fulde navn<input id="pName" placeholder="Dit navn"></label><label>Bruger-ID<input id="pId" placeholder="Fx MS-123456"></label><label>E-mail<input id="pEmail" type="email" placeholder="navn@eksempel.dk"></label><label>Profilbillede<input type="file" id="pPhoto" accept="image/*"></label><div id="photoPreview" class="photoPreview">Intet profilbillede valgt</div><button class="primary" onclick="saveProfile()">Gem demo-profil</button><div class="notice">MitID, billedkontrol og identitetsverifikation er ikke implementeret. Profilen er ikke verificeret.</div></div></section>
+<section id="org" class="page"><div class="heading"><div class="eyebrow">SKOLE · FORENING · VIRKSOMHED</div><h1>Organisationsprofil</h1><p>Konceptvisning til tydelige tilladelser og ansvarlig håndtering af samtykker.</p></div><div class="panel"><label>Organisationens navn<input id="orgName" placeholder="Fx Søndervang Skole"></label><label>Organisationstype<select id="orgType"><option>Skole eller institution</option><option>Forening</option><option>Virksomhed</option></select></label><label>Hvad skal der spørges om?<textarea id="orgDetails" rows="3"></textarea></label><button class="primary" onclick="saveOrg()">Opret demo-anmodning</button></div></section>
 
-<section id="sos" class="page"><div class="sectionHead"><div class="eyebrow">DU BEHØVER IKKE STÅ ALENE</div><h1>MitSamtykke SOS</h1><p>Hvis dine grænser er blevet overskredet, kan du søge hjælp. Hvis nogen er i akut fare, ring 112.</p></div><div class="sosgrid"><article class="help"><span>AKUT FARE</span><h2>Ring 112</h2><p>Ved akut behov for politi, ambulance eller brandvæsen.</p><a href="tel:112" class="primary">Ring 112</a></article><article class="help"><span>POLITI</span><h2>Ring 114</h2><p>Politiets nummer ved ikke-akutte henvendelser.</p><a href="tel:114" class="primary">Ring 114</a></article><article class="help"><h2>Deling af intime billeder</h2><p>Få rådgivning og hjælp til at håndtere digitale krænkelser.</p><a target="_blank" rel="noopener" href="https://sletdet.redbarnet.dk/">Red Barnet – SletDet ↗</a></article><article class="help"><h2>Trusler, chikane og afpresning</h2><p>Læs om muligheder for rådgivning og støtte.</p><a target="_blank" rel="noopener" href="https://stopchikane.nu/">StopChikane ↗</a></article><article class="help"><h2>Seksuelle overgreb</h2><p>Find nærmeste Center for Seksuelle Overgreb og information om hjælp.</p><a target="_blank" rel="noopener" href="https://www.voldtaegt.dk/">Center for Seksuelle Overgreb ↗</a></article><article class="help"><h2>Børn og unge</h2><p>Børn og unge kan få anonym rådgivning hos BørneTelefonen.</p><a target="_blank" rel="noopener" href="https://bornetelefonen.dk/">BørneTelefonen ↗</a></article></div><p class="muted small">Kontaktoplysninger og tilbud kan ændre sig. Kontrollér altid den aktuelle information hos hjælpetilbuddet.</p></section>
-</main><footer><span>MitSamtykke 7.0 · Konceptprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
-<div id="toast" role="status" aria-live="polite"></div><script src="app.js"></script></body></html>
+<section id="profile" class="page"><div class="heading"><div class="eyebrow">DIN PROFIL</div><h1>Min profil</h1><p>Opret en lokal demoprofil, så den kan findes via et eksempel-bruger-ID.</p></div><div class="panel"><label>Fulde navn<input id="profileName" placeholder="Dit navn"></label><label>Bruger-ID<input id="profileId" placeholder="Fx MS-3099"></label><label>E-mail<input id="profileEmail" type="email" placeholder="navn@eksempel.dk"></label><label>Profilbillede<input id="profilePhoto" type="file" accept="image/*"></label><div id="profilePreview" class="avatar large">Intet billede valgt</div><button class="primary" onclick="saveProfile()">Gem demo-profil</button><p class="notice">Profilbilleder og bruger-ID'er er ikke verificeret. Rigtig identitetskontrol kræver sikker backend og en gennemarbejdet verifikationsproces.</p></div></section>
+
+<section id="sos" class="page"><div class="heading"><div class="eyebrow">DU BEHØVER IKKE STÅ ALENE</div><h1>MitSamtykke SOS</h1><p>Hvis dine grænser er blevet overskredet, kan du søge hjælp. Ved akut fare: ring 112.</p></div><div class="helpGrid">
+<article class="help"><b>AKUT FARE</b><h2>112</h2><p>Ved akut behov for politi, ambulance eller brandvæsen.</p><a href="tel:112">Ring 112</a></article>
+<article class="help"><b>POLITI</b><h2>114</h2><p>Politiets nummer ved ikke-akutte henvendelser.</p><a href="tel:114">Ring 114</a></article>
+<article class="help"><h2>Deling af intime billeder</h2><p>Rådgivning og hjælp til digitale krænkelser.</p><a href="https://sletdet.redbarnet.dk/" target="_blank" rel="noopener">Red Barnet – SletDet ↗</a></article>
+<article class="help"><h2>Børn og unge</h2><p>Anonym rådgivning til børn og unge.</p><a href="https://bornetelefonen.dk/" target="_blank" rel="noopener">BørneTelefonen ↗</a></article>
+<article class="help"><h2>Seksuelle overgreb</h2><p>Information om hjælp og støtte.</p><a href="https://www.voldtaegt.dk/" target="_blank" rel="noopener">Hjælp ved voldtægt ↗</a></article>
+<article class="help"><h2>Trusler og chikane</h2><p>Information og rådgivning.</p><a href="https://stopchikane.nu/" target="_blank" rel="noopener">StopChikane ↗</a></article>
+</div></section>
+</main>
+<footer><span>MitSamtykke 7.1 · Konceptprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>
