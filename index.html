@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#251b2d">
-<title>MitSamtykke 7.5</title>
+<title>MitSamtykke 8.1</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -76,12 +76,15 @@
 
 <section id="archive" class="page">
   <div class="heading"><div class="eyebrow">DIT OVERBLIK</div><h1>Mit arkiv</h1><p>Demo-anmodninger, modtagere og status gemmes lokalt i denne browser.</p></div>
-  <div id="records" class="records"></div><button class="outline danger" onclick="clearArchive()">Slet demoarkiv</button>
+  <div class="notice"><strong>Status og dokumentation:</strong> Manglende svar er altid kun “Afventer svar” – aldrig et ja. Accepterede demo-aftaler kan trækkes tilbage. Du kan udskrive en oversigt og vælge “Gem som PDF”.</div>
+  <div id="records" class="records"></div>
+  <div class="panel privacyPanel"><h2>Data og privatliv i testversionen</h2><p>Version 8.1 gemmer testdata lokalt i den browser, du bruger. Andre enheder kan ikke se dem. Brug kun opdigtede testoplysninger – ikke CPR-numre, følsomme oplysninger eller rigtige intime aftaler.</p><p>Der er endnu ingen automatisk sletning, sikker cloudlagring eller fælles brugeradgang. I en rigtig løsning skal opbevaringsperioder, adgang, eksport og sletning fastlægges og gennemgås juridisk.</p></div>
+  <button class="outline danger" onclick="clearArchive()">Slet demoarkiv</button>
 </section>
 
 <section id="intimate" class="page">
   <div class="intimateHero"><span class="pill">SEPARAT VOKSENOMRÅDE · 18+</span><h1>Intimt samtykke</h1><p>Respekt, frivillighed, tydelighed og retten til selv at bestemme.</p></div>
-  <div id="ageGate" class="panel"><h2>Før du fortsætter</h2><p>Dette område er kun for personer på 18 år eller derover.</p><label class="check"><input type="checkbox" id="ageCheck"> Jeg bekræfter, at jeg er fyldt 18 år.</label><button class="primary" onclick="enterIntimate()">Fortsæt</button><p class="hint">Demo-bekræftelse – ikke MitID eller reel alderskontrol.</p></div>
+  <div id="ageGate" class="panel"><h2>Før du fortsætter</h2><p>Dette område er kun for personer på 18 år eller derover.</p><label class="check"><input type="checkbox" id="ageCheck"> Jeg bekræfter, at jeg er fyldt 18 år.</label><button class="primary" onclick="enterIntimate()">Fortsæt</button><p class="hint">Demo-bekræftelse – ikke MitID eller reel alderskontrol. Brug kun opdigtede testoplysninger.</p></div>
   <div id="intimateForm" class="panel hidden"><h2>En konkret og frivillig aftale</h2><p class="hint">Et ja til én ting er ikke et ja til noget andet. Samtykke kan altid trækkes tilbage.</p><div class="step"><span>1</span><div><h2>Hvem skal modtage anmodningen?</h2><p>Du kan bruge et bruger-ID eller sende anmodningen via e-mail.</p></div></div>
     <div class="choice"><button id="intimateTabUser" class="choiceBtn selected" onclick="setIntimateRecipientMode('user')">Bruger-ID / navn</button><button id="intimateTabEmail" class="choiceBtn" onclick="setIntimateRecipientMode('email')">Send via e-mail</button></div>
     <div id="intimateUserMode"><label>Modtagerens bruger-ID<input id="intimateRecipient" placeholder="Fx MS-1042" oninput="lookupIntimateUser()"></label>
@@ -141,7 +144,8 @@
 <article class="help"><h2>Trusler og chikane</h2><p>Information og rådgivning.</p><a href="https://stopchikane.nu/" target="_blank" rel="noopener">StopChikane ↗</a></article>
 </div></section>
 </main>
-<footer><span>MitSamtykke 7.5 · Konceptprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
+<footer><span>MitSamtykke 8.1 · Testprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body></html>
