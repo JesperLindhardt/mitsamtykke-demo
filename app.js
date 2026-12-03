@@ -10,6 +10,11 @@ function toast(s){$('toast').textContent=s;$('toast').classList.add('on');setTim
 function setRecipientMode(mode){recipientMode=mode;$('userMode').classList.toggle('hidden',mode!=='user');$('emailMode').classList.toggle('hidden',mode!=='email');$('tabUser').classList.toggle('selected',mode==='user');$('tabEmail').classList.toggle('selected',mode==='email')}
 function setIntimateRecipientMode(mode){intimateRecipientMode=mode;$('intimateUserMode').classList.toggle('hidden',mode!=='user');$('intimateEmailMode').classList.toggle('hidden',mode!=='email');$('intimateTabUser').classList.toggle('selected',mode==='user');$('intimateTabEmail').classList.toggle('selected',mode==='email')}
 function fillDemo(id){$('recipientId').value=id;lookupUser()}
+function fillIntimateDemo(id){$('intimateRecipient').value=id;lookupIntimateUser()}
+function lookupIntimateUser(){
+ let id=$('intimateRecipient').value.trim().toUpperCase(),u=demoUsers[id];
+ $('intimateUserCard').innerHTML=u?`<div class="avatar">${u.initials}</div><div><strong>${u.name}</strong><br>${id} · ${u.role}<br><span style="color:#a46b46">Ikke identitetsverificeret – demoprofil</span></div>`:'<span class="muted">Ingen demoprofil fundet. Prøv MS-1042 eller MS-2088.</span>';
+}
 function lookupUser(){let id=$('recipientId').value.trim().toUpperCase(),u=demoUsers[id];$('userCard').innerHTML=u?`<div class="avatar">${u.initials}</div><div><strong>${u.name}</strong><br>${id} · ${u.role}<br><span style="color:#a46b46">Ikke identitetsverificeret – demoprofil</span></div>`:'<span class="muted">Ingen demoprofil fundet. Prøv MS-1042 eller MS-2088.</span>'}
 function getRecords(){try{return JSON.parse(localStorage.getItem('ms71_records')||'[]')}catch(e){return []}}
 function saveRecords(r){localStorage.setItem('ms71_records',JSON.stringify(r))}
@@ -18,7 +23,7 @@ function createRequest(){
  if(recipientMode==='user'){let id=$('recipientId').value.trim().toUpperCase();if(!demoUsers[id]){toast('Vælg en af demo-profilerne eller indtast et gyldigt demo-ID.');return}recipient=demoUsers[id].name+' ('+id+')'}
  else{recipient=$('recipientEmail').value.trim();if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(recipient)){toast('Indtast en gyldig e-mailadresse.');return}}
  let detail=$('details').value.trim();if(!detail||!$('voluntary').checked){toast('Beskriv aftalen og bekræft frivillighed.');return}
- currentRequest={id:'MS-DEMO-'+Date.now().toString().slice(-7),recipient,method:recipientMode==='email'?'E-mail':'Bruger-ID',kind:$('kind').value,detail,limits:$('limits').value,date:new Date().toLocaleString('da-DK'),status:'Afventer – demo'};
+ currentRequest={id:'MS-DEMO-'+Date.now().toString().slice(-7),recipient,method:recipientMode==='email'?'E-mail':'Bruger-ID',kind:$('kind').value,detail,limits:$('limits').value,date:new Date().toLocaleString('da-DK'),createdAt:new Date().toISOString(),status:'Afventer – demo'};
  let r=getRecords();r.unshift(currentRequest);saveRecords(r);renderApproval();
 }
 function renderApproval(){
@@ -38,9 +43,11 @@ function saveBoundaries(){localStorage.setItem('ms71_boundaries',JSON.stringify(
 function enterIntimate(){if(!$('ageCheck').checked){toast('Bekræft, at du er fyldt 18 år.');return}$('ageGate').classList.add('hidden');$('intimateForm').classList.remove('hidden')}
 function saveIntimate(){
  let checks=[...document.querySelectorAll('#intimateForm .checks input:checked')].map(x=>x.value);
- let recipient=intimateRecipientMode==='email' ? $('intimateEmail').value.trim() : $('intimateRecipient').value.trim();
+ let recipient=intimateRecipientMode==='email' ? $('intimateEmail').value.trim() : $('intimateRecipient').value.trim().toUpperCase();
+ if(intimateRecipientMode==='user' && !demoUsers[recipient]){toast('Vælg en af demo-profilerne eller indtast et gyldigt demo-ID.');return}
+ if(intimateRecipientMode==='user'){let u=demoUsers[recipient];recipient=u.name+' ('+recipient+')'}
  if(!recipient|| (intimateRecipientMode==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient)) || !checks.length || !$('intimateVoluntary').checked){toast('Udfyld en gyldig modtager, vælg mindst ét punkt og bekræft frivillighed.');return}
- currentRequest={id:'MS-DEMO-'+Date.now().toString().slice(-7),kind:'Intimt 18+',recipient,method:intimateRecipientMode==='email'?'E-mail':'Navn / bruger-ID',detail:checks.join(', '),limits:$('intimateLimits').value,date:new Date().toLocaleString('da-DK'),status:'Afventer – demo'};
+ currentRequest={id:'MS-DEMO-'+Date.now().toString().slice(-7),kind:'Intimt 18+',recipient,method:intimateRecipientMode==='email'?'E-mail':'Navn / bruger-ID',detail:checks.join(', '),limits:$('intimateLimits').value,date:new Date().toLocaleString('da-DK'),createdAt:new Date().toISOString(),status:'Afventer – demo'};
  let r=getRecords();r.unshift(currentRequest);saveRecords(r);renderApproval();
 }
 function saveOrg(){let name=$('orgName').value.trim(),detail=$('orgDetails').value.trim();if(!name||!detail){toast('Udfyld organisation og beskrivelse.');return}let r=getRecords();r.unshift({id:'MS-DEMO-'+Date.now().toString().slice(-7),kind:'Organisation',recipient:name,method:$('orgType').value,detail,date:new Date().toLocaleString('da-DK'),status:'Kladde – demo'});saveRecords(r);toast('Demo-anmodning gemt.');showPage('archive')}

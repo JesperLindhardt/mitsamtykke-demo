@@ -84,7 +84,9 @@
   <div id="ageGate" class="panel"><h2>Før du fortsætter</h2><p>Dette område er kun for personer på 18 år eller derover.</p><label class="check"><input type="checkbox" id="ageCheck"> Jeg bekræfter, at jeg er fyldt 18 år.</label><button class="primary" onclick="enterIntimate()">Fortsæt</button><p class="hint">Demo-bekræftelse – ikke MitID eller reel alderskontrol.</p></div>
   <div id="intimateForm" class="panel hidden"><h2>En konkret og frivillig aftale</h2><p class="hint">Et ja til én ting er ikke et ja til noget andet. Samtykke kan altid trækkes tilbage.</p><div class="step"><span>1</span><div><h2>Hvem skal modtage anmodningen?</h2><p>Du kan bruge et bruger-ID eller sende anmodningen via e-mail.</p></div></div>
     <div class="choice"><button id="intimateTabUser" class="choiceBtn selected" onclick="setIntimateRecipientMode('user')">Bruger-ID / navn</button><button id="intimateTabEmail" class="choiceBtn" onclick="setIntimateRecipientMode('email')">Send via e-mail</button></div>
-    <div id="intimateUserMode"><label>Modtagerens navn eller bruger-ID<input id="intimateRecipient" placeholder="Fx MS-1042 eller navn"></label></div>
+    <div id="intimateUserMode"><label>Modtagerens bruger-ID<input id="intimateRecipient" placeholder="Fx MS-1042" oninput="lookupIntimateUser()"></label>
+    <div id="intimateUserCard" class="userCard muted">Indtast et demo-bruger-ID for at se en eksempelprofil.</div>
+    <p class="hint">Demo-profiler: <button class="textBtn" onclick="fillIntimateDemo('MS-1042')">MS-1042</button> eller <button class="textBtn" onclick="fillIntimateDemo('MS-2088')">MS-2088</button>.</p></div>
     <div id="intimateEmailMode" class="hidden"><label>Modtagerens e-mailadresse<input id="intimateEmail" type="email" placeholder="navn@eksempel.dk"></label><div class="notice">I denne prototype kan du oprette en e-mailkladde. Rigtig sikker afsendelse og godkendelse kræver en serverløsning.</div></div>
     <div class="step"><span>2</span><div><h2>Hvad ønsker du at aftale?</h2><p>Vælg kun de punkter, I konkret har talt om.</p></div></div>
     <div class="checks"><label><input type="checkbox" value="Kys og nærhed"> Kys og nærhed</label><label><input type="checkbox" value="Berøring"> Berøring</label><label><input type="checkbox" value="Seksuel aktivitet"> Seksuel aktivitet</label><label><input type="checkbox" value="Billeder eller video"> Billeder eller video</label></div><label>Hvad er ikke okay?<textarea id="intimateLimits" rows="3"></textarea></label><label class="check"><input type="checkbox" id="intimateVoluntary"> Jeg bekræfter, at dette er frivilligt og uden pres.</label><button class="primary" onclick="saveIntimate()">Opret intim demo-anmodning →</button><p class="hint">Modtageren skal altid kunne sige nej. Et samtykke kan ændres eller trækkes tilbage.</p></div>
@@ -103,7 +105,7 @@
 <article class="help"><h2>Trusler og chikane</h2><p>Information og rådgivning.</p><a href="https://stopchikane.nu/" target="_blank" rel="noopener">StopChikane ↗</a></article>
 </div></section>
 </main>
-<footer><span>MitSamtykke 7.2 · Konceptprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
+<footer><span>MitSamtykke 7.3 · Konceptprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body></html>
