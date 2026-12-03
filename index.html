@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#251b2d">
-<title>MitSamtykke 7.1</title>
+<title>MitSamtykke 7.5</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -58,7 +58,7 @@
     <label>Type<select id="kind"><option>Foto eller video</option><option>Deling eller offentliggørelse</option><option>Aktivitet eller deltagelse</option><option>En tilladelse</option><option>Andet</option></select></label>
     <label>Beskriv aftalen<textarea id="details" rows="4" placeholder="Hvad gives der konkret tilladelse til? Hvor, hvornår og til hvilket formål?"></textarea></label>
     <label>Eventuelle betingelser eller begrænsninger <span class="optional">(valgfrit)</span><textarea id="limits" rows="3" placeholder="Fx hvor længe tilladelsen gælder, eller hvad materialet ikke må bruges til."></textarea></label>
-    <label class="check"><input type="checkbox" id="voluntary"> Jeg bekræfter, at anmodningen gives uden pres, og at modtageren frit kan afslå.</label>
+    <label>Hvornår gælder aftalen? <select id="expiry"><option value="Ingen slutdato">Ingen slutdato – indtil den trækkes tilbage</option><option value="Kun denne aktivitet">Kun den beskrevne aktivitet</option><option value="Angivet slutdato">Angivet slutdato</option></select></label><label class="check"><input type="checkbox" id="voluntary"> Jeg bekræfter, at anmodningen gives uden pres, og at modtageren frit kan afslå.</label>
     <button class="primary" onclick="createRequest()">Opret demo-anmodning →</button>
     <p class="hint">Du får vist næste trin. Der sendes ikke en rigtig anmodning fra denne prototype.</p>
   </div>
@@ -89,12 +89,22 @@
       <p class="hint">Demo-profiler: <button class="textBtn" onclick="fillIntimateDemo('MS-1042')">MS-1042</button> eller <button class="textBtn" onclick="fillIntimateDemo('MS-2088')">MS-2088</button>.</p></div>
     <div id="intimateEmailMode" class="hidden"><label>Modtagerens e-mailadresse<input id="intimateEmail" type="email" placeholder="navn@eksempel.dk"></label><div class="notice">I denne prototype kan du oprette en e-mailkladde. Rigtig sikker afsendelse og godkendelse kræver en serverløsning.</div></div>
     <div class="step"><span>2</span><div><h2>Hvad ønsker du at aftale?</h2><p>Vælg kun de punkter, I konkret har talt om.</p></div></div>
-    <div class="checks"><label><input type="checkbox" value="Kys og nærhed"> Kys og nærhed</label><label><input type="checkbox" value="Berøring"> Berøring</label><label><input type="checkbox" value="Seksuel aktivitet"> Seksuel aktivitet</label><label><input type="checkbox" value="Billeder eller video"> Billeder eller video</label></div><label>Hvad er ikke okay?<textarea id="intimateLimits" rows="3"></textarea></label><label class="check"><input type="checkbox" id="intimateVoluntary"> Jeg bekræfter, at dette er frivilligt og uden pres.</label><button class="primary" onclick="saveIntimate()">Opret intim demo-anmodning →</button><p class="hint">Modtageren skal altid kunne sige nej. Et samtykke kan ændres eller trækkes tilbage.</p></div>
+    <div class="checks"><label><input type="checkbox" value="Kys og nærhed"> Kys og nærhed</label><label><input type="checkbox" value="Berøring"> Berøring</label><label><input type="checkbox" value="Seksuel aktivitet"> Seksuel aktivitet</label><label><input type="checkbox" value="Billeder eller video"> Billeder eller video</label></div><label>Hvad er ikke okay?<textarea id="intimateLimits" rows="3"></textarea></label><label>Hvornår gælder aftalen? <select id="intimateExpiry"><option value="Kun den beskrevne situation">Kun den beskrevne situation</option><option value="Ingen slutdato">Ingen slutdato – indtil den trækkes tilbage</option><option value="Angivet slutdato">Angivet slutdato</option></select></label><label class="check"><input type="checkbox" id="intimateVoluntary"> Jeg bekræfter, at dette er frivilligt og uden pres.</label><button class="primary" onclick="saveIntimate()">Opret intim demo-anmodning →</button><p class="hint">Modtageren skal altid kunne sige nej. Et samtykke kan ændres eller trækkes tilbage.</p></div>
 </section>
 
 <section id="org" class="page">
   <div class="heading"><div class="eyebrow">SKOLE · FORENING · VIRKSOMHED</div><h1>Samtykke til organisation</h1><p>Find en registreret organisation, eller opret en manuel modtager, hvis organisationen ikke har en profil.</p></div>
   <div class="panel">
+    <details class="orgProfile"><summary>Organisationsprofil – gem oplysninger én gang</summary>
+      <p class="hint">Demoprofil gemmes kun lokalt på denne enhed. Oplysninger og bemyndigelse er ikke verificeret.</p>
+      <label>Juridisk navn<input id="orgLegalName" placeholder="Organisationens juridiske navn"></label>
+      <label>CVR-/organisationsnummer<input id="orgCvr" placeholder="CVR eller andet organisationsnummer"></label>
+      <label>Adresse<input id="orgAddress" placeholder="Adresse"></label>
+      <label>Officiel e-mail<input id="orgOfficialEmail" type="email" placeholder="kontakt@organisation.dk"></label>
+      <label>Telefon<input id="orgPhone" placeholder="Telefonnummer"></label>
+      <label>Ansvarlig kontaktperson<input id="orgResponsible" placeholder="Navn på ansvarlig"></label>
+      <button class="outline" onclick="saveOrgProfile()">Gem organisationsprofil</button>
+    </details>
     <div class="step"><span>1</span><div><h2>Vælg organisation</h2><p>Søg på organisationens navn eller organisationsnummer.</p></div></div>
     <div class="choice"><button id="orgTabRegistered" class="choiceBtn selected" onclick="setOrgMode('registered')">Find registreret</button><button id="orgTabManual" class="choiceBtn" onclick="setOrgMode('manual')">Tilføj manuelt</button></div>
     <div id="orgRegisteredMode">
@@ -114,7 +124,7 @@
     <label>Type af tilladelse<select id="orgPermissionType"><option>Foto eller video</option><option>Transport / kørsel</option><option>Aktivitet eller deltagelse</option><option>Udflugt eller tur</option><option>Andet</option></select></label>
     <label>Beskriv tilladelsen<textarea id="orgDetails" rows="4" placeholder="Fx tilladelse til at tage billeder ved spejderaktiviteter, eller at barnet må køre med en navngiven leder til en bestemt aktivitet. Angiv hvem, hvad, hvor og hvornår."></textarea></label>
     <label>Eventuelle betingelser eller begrænsninger <span class="optional">(valgfrit)</span><textarea id="orgLimits" rows="3" placeholder="Fx kun til intern brug, bestemt dato, navngiven chauffør eller særlige afhentnings-/transportvilkår."></textarea></label>
-    <label class="check"><input type="checkbox" id="orgVoluntary"> Jeg bekræfter, at anmodningen gives uden pres, og at modtageren frit kan afslå.</label>
+    <label>Hvornår gælder tilladelsen? <select id="orgExpiry"><option value="Kun denne aktivitet">Kun denne aktivitet</option><option value="Angivet slutdato">Angivet slutdato</option><option value="Ingen slutdato">Ingen slutdato – indtil den trækkes tilbage</option></select></label><label class="check"><input type="checkbox" id="orgVoluntary"> Jeg bekræfter, at anmodningen gives uden pres, og at modtageren frit kan afslå.</label>
     <button class="primary" onclick="saveOrg()">Opret demo-anmodning →</button>
     <p class="hint">Prototype: Der sendes ikke en rigtig e-mail. Vedrørende børn skal forældremyndighed, organisationens egne sikkerhedsprocedurer og relevante regler altid afklares særskilt.</p>
   </div>
@@ -131,7 +141,7 @@
 <article class="help"><h2>Trusler og chikane</h2><p>Information og rådgivning.</p><a href="https://stopchikane.nu/" target="_blank" rel="noopener">StopChikane ↗</a></article>
 </div></section>
 </main>
-<footer><span>MitSamtykke 7.4 · Konceptprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
+<footer><span>MitSamtykke 7.5 · Konceptprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body></html>
