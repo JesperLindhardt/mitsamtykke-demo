@@ -85,14 +85,40 @@
   <div id="intimateForm" class="panel hidden"><h2>En konkret og frivillig aftale</h2><p class="hint">Et ja til én ting er ikke et ja til noget andet. Samtykke kan altid trækkes tilbage.</p><div class="step"><span>1</span><div><h2>Hvem skal modtage anmodningen?</h2><p>Du kan bruge et bruger-ID eller sende anmodningen via e-mail.</p></div></div>
     <div class="choice"><button id="intimateTabUser" class="choiceBtn selected" onclick="setIntimateRecipientMode('user')">Bruger-ID / navn</button><button id="intimateTabEmail" class="choiceBtn" onclick="setIntimateRecipientMode('email')">Send via e-mail</button></div>
     <div id="intimateUserMode"><label>Modtagerens bruger-ID<input id="intimateRecipient" placeholder="Fx MS-1042" oninput="lookupIntimateUser()"></label>
-    <div id="intimateUserCard" class="userCard muted">Indtast et demo-bruger-ID for at se en eksempelprofil.</div>
-    <p class="hint">Demo-profiler: <button class="textBtn" onclick="fillIntimateDemo('MS-1042')">MS-1042</button> eller <button class="textBtn" onclick="fillIntimateDemo('MS-2088')">MS-2088</button>.</p></div>
+      <div id="intimateUserCard" class="userCard muted">Indtast et demo-bruger-ID for at se en eksempelprofil.</div>
+      <p class="hint">Demo-profiler: <button class="textBtn" onclick="fillIntimateDemo('MS-1042')">MS-1042</button> eller <button class="textBtn" onclick="fillIntimateDemo('MS-2088')">MS-2088</button>.</p></div>
     <div id="intimateEmailMode" class="hidden"><label>Modtagerens e-mailadresse<input id="intimateEmail" type="email" placeholder="navn@eksempel.dk"></label><div class="notice">I denne prototype kan du oprette en e-mailkladde. Rigtig sikker afsendelse og godkendelse kræver en serverløsning.</div></div>
     <div class="step"><span>2</span><div><h2>Hvad ønsker du at aftale?</h2><p>Vælg kun de punkter, I konkret har talt om.</p></div></div>
     <div class="checks"><label><input type="checkbox" value="Kys og nærhed"> Kys og nærhed</label><label><input type="checkbox" value="Berøring"> Berøring</label><label><input type="checkbox" value="Seksuel aktivitet"> Seksuel aktivitet</label><label><input type="checkbox" value="Billeder eller video"> Billeder eller video</label></div><label>Hvad er ikke okay?<textarea id="intimateLimits" rows="3"></textarea></label><label class="check"><input type="checkbox" id="intimateVoluntary"> Jeg bekræfter, at dette er frivilligt og uden pres.</label><button class="primary" onclick="saveIntimate()">Opret intim demo-anmodning →</button><p class="hint">Modtageren skal altid kunne sige nej. Et samtykke kan ændres eller trækkes tilbage.</p></div>
 </section>
 
-<section id="org" class="page"><div class="heading"><div class="eyebrow">SKOLE · FORENING · VIRKSOMHED</div><h1>Organisationsprofil</h1><p>Konceptvisning til tydelige tilladelser og ansvarlig håndtering af samtykker.</p></div><div class="panel"><label>Organisationens navn<input id="orgName" placeholder="Fx Søndervang Skole"></label><label>Organisationstype<select id="orgType"><option>Skole eller institution</option><option>Forening</option><option>Virksomhed</option></select></label><label>Hvad skal der spørges om?<textarea id="orgDetails" rows="3"></textarea></label><button class="primary" onclick="saveOrg()">Opret demo-anmodning</button></div></section>
+<section id="org" class="page">
+  <div class="heading"><div class="eyebrow">SKOLE · FORENING · VIRKSOMHED</div><h1>Samtykke til organisation</h1><p>Find en registreret organisation, eller opret en manuel modtager, hvis organisationen ikke har en profil.</p></div>
+  <div class="panel">
+    <div class="step"><span>1</span><div><h2>Vælg organisation</h2><p>Søg på organisationens navn eller organisationsnummer.</p></div></div>
+    <div class="choice"><button id="orgTabRegistered" class="choiceBtn selected" onclick="setOrgMode('registered')">Find registreret</button><button id="orgTabManual" class="choiceBtn" onclick="setOrgMode('manual')">Tilføj manuelt</button></div>
+    <div id="orgRegisteredMode">
+      <label>Navn eller organisationsnummer<input id="orgLookup" placeholder="Fx Holstebro Spejdergruppe eller ORG-1001" oninput="lookupOrg()"></label>
+      <div id="orgCard" class="userCard muted">Indtast et navn eller nummer for at se en eksempelorganisation.</div>
+      <p class="hint">Demoorganisationer: <button class="textBtn" onclick="fillOrgDemo('ORG-1001')">ORG-1001</button> eller <button class="textBtn" onclick="fillOrgDemo('ORG-2002')">ORG-2002</button>.</p>
+    </div>
+    <div id="orgManualMode" class="hidden">
+      <div class="notice">Organisationen behøver ikke have en MitSamtykke-profil. Du kan indtaste oplysningerne manuelt.</div>
+      <label>Organisationens navn<input id="orgManualName" placeholder="Fx Holstebro Spejdergruppe"></label>
+      <label>Kontaktperson<input id="orgContact" placeholder="Fx gruppelederens navn"></label>
+      <label>Kontaktpersonens e-mail<input id="orgEmail" type="email" placeholder="leder@eksempel.dk"></label>
+    </div>
+    <hr>
+    <div class="step"><span>2</span><div><h2>Hvad gives der tilladelse til?</h2><p>Beskriv formålet, aktiviteten og eventuelle begrænsninger så konkret som muligt.</p></div></div>
+    <label>Organisationstype<select id="orgType"><option>Skole eller institution</option><option>Forening</option><option>Spejdergruppe</option><option>Virksomhed</option><option>Anden organisation</option></select></label>
+    <label>Type af tilladelse<select id="orgPermissionType"><option>Foto eller video</option><option>Transport / kørsel</option><option>Aktivitet eller deltagelse</option><option>Udflugt eller tur</option><option>Andet</option></select></label>
+    <label>Beskriv tilladelsen<textarea id="orgDetails" rows="4" placeholder="Fx tilladelse til at tage billeder ved spejderaktiviteter, eller at barnet må køre med en navngiven leder til en bestemt aktivitet. Angiv hvem, hvad, hvor og hvornår."></textarea></label>
+    <label>Eventuelle betingelser eller begrænsninger <span class="optional">(valgfrit)</span><textarea id="orgLimits" rows="3" placeholder="Fx kun til intern brug, bestemt dato, navngiven chauffør eller særlige afhentnings-/transportvilkår."></textarea></label>
+    <label class="check"><input type="checkbox" id="orgVoluntary"> Jeg bekræfter, at anmodningen gives uden pres, og at modtageren frit kan afslå.</label>
+    <button class="primary" onclick="saveOrg()">Opret demo-anmodning →</button>
+    <p class="hint">Prototype: Der sendes ikke en rigtig e-mail. Vedrørende børn skal forældremyndighed, organisationens egne sikkerhedsprocedurer og relevante regler altid afklares særskilt.</p>
+  </div>
+</section>
 
 <section id="profile" class="page"><div class="heading"><div class="eyebrow">DIN PROFIL</div><h1>Min profil</h1><p>Opret en lokal demoprofil, så den kan findes via et eksempel-bruger-ID.</p></div><div class="panel"><label>Fulde navn<input id="profileName" placeholder="Dit navn"></label><label>Bruger-ID<input id="profileId" placeholder="Fx MS-3099"></label><label>E-mail<input id="profileEmail" type="email" placeholder="navn@eksempel.dk"></label><label>Profilbillede<input id="profilePhoto" type="file" accept="image/*"></label><div id="profilePreview" class="avatar large">Intet billede valgt</div><button class="primary" onclick="saveProfile()">Gem demo-profil</button><p class="notice">Profilbilleder og bruger-ID'er er ikke verificeret. Rigtig identitetskontrol kræver sikker backend og en gennemarbejdet verifikationsproces.</p></div></section>
 
@@ -105,7 +131,7 @@
 <article class="help"><h2>Trusler og chikane</h2><p>Information og rådgivning.</p><a href="https://stopchikane.nu/" target="_blank" rel="noopener">StopChikane ↗</a></article>
 </div></section>
 </main>
-<footer><span>MitSamtykke 7.3 · Konceptprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
+<footer><span>MitSamtykke 7.4 · Konceptprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 </body></html>
