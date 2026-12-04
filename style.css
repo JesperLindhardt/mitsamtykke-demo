@@ -15,3 +15,10 @@
 
 /* 8.2 – separate boundary areas, readable previews and archive perspectives */
 .boundaryGroup{margin:22px 0 30px}.boundaryTitle{display:flex;align-items:center;gap:14px;margin:0 auto 12px;max-width:790px}.boundaryTitle .symbol{font-size:25px}.boundaryTitle h2,.archiveColumns h2{font:600 23px 'Playfair Display';color:var(--plum);margin:0}.boundaryTitle p{margin:2px 0;color:var(--muted);font-size:12px}.boundaryPreview{margin:10px 0 14px}.boundaryDetails{border:1px solid var(--line);border-radius:10px;background:#fcf8f8;padding:12px 14px;margin:12px 0}.boundaryDetails summary{cursor:pointer;color:#895d6d;font-weight:700;font-size:13px}.boundaryText{padding:8px 4px 2px;color:#514650;font-size:13px}.boundaryText p{margin:8px 0}.boundaryDetails small{color:var(--muted);font-size:10px}.shareCheck{background:#fbf6f7;border:1px solid var(--line);padding:11px 12px;border-radius:9px}.archiveColumns{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}.archiveColumns h2{font-size:20px;margin:0 0 10px}.archiveColumns .records{margin-top:0}.statusTag{display:inline-block;background:#f3e8ec;color:#784d5e;border-radius:20px;padding:4px 9px;font-size:10px;font-weight:700;margin-bottom:8px}.statusTag.rejected{background:#f8e8e7;color:#9a4141}.rejectionNote{margin:10px 0!important}.receiverCheck{margin-top:18px}.record{min-width:0}@media(max-width:700px){.archiveColumns{grid-template-columns:1fr}.boundaryTitle h2{font-size:21px}}
+
+/* 8.3 – navigation and immutable request presentation */
+.backButton{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:20px;padding:8px 12px;font:inherit;font-size:12px;cursor:pointer;margin-left:auto}
+.top{display:flex;align-items:center;gap:12px}
+#nav{margin-left:0}
+.record .lockedBadge{display:inline-block;margin:7px 0;padding:4px 9px;border-radius:20px;background:#f3e8ec;color:#784d5e;font-size:10px;font-weight:700}
+@media(max-width:700px){.top{flex-wrap:wrap}.backButton{margin-left:auto}.menu{margin-left:0}}

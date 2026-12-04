@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#251b2d">
-<title>MitSamtykke 8.2</title>
+<title>MitSamtykke 8.3</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <a class="brand" href="#" onclick="showPage('home');return false"><span class="mark">M</span><span>MitSamtykke<small>RESPEKT · FRIVILLIGHED · TYDELIGHED</small></span></a>
-  <button class="menu" onclick="toggleMenu()">☰</button>
+  <button class="backButton" type="button" onclick="appBack()" aria-label="Tilbage">← Tilbage</button><button class="menu" onclick="toggleMenu()">☰</button>
   <nav id="nav">
     <button class="active" data-page="home" onclick="showPage('home')">Forside</button>
     <button data-page="create" onclick="showPage('create')">Opret samtykke</button>
@@ -151,7 +151,7 @@
 <article class="help"><h2>Trusler og chikane</h2><p>Information og rådgivning.</p><a href="https://stopchikane.nu/" target="_blank" rel="noopener">StopChikane ↗</a></article>
 </div></section>
 </main>
-<footer><span>MitSamtykke 8.2 · Testprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
+<footer><span>MitSamtykke 8.3 · Testprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
