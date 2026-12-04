@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#251b2d">
-<title>MitSamtykke 8.1</title>
+<title>MitSamtykke 8.2</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -46,9 +46,10 @@
     <div class="choice"><button id="tabUser" class="choiceBtn selected" onclick="setRecipientMode('user')">Find bruger-ID</button><button id="tabEmail" class="choiceBtn" onclick="setRecipientMode('email')">Send via e-mail</button></div>
     <div id="userMode">
       <label>Modtagerens bruger-ID<input id="recipientId" placeholder="Fx MS-1042" oninput="lookupUser()"></label>
-      <div id="userCard" class="userCard muted">Indtast et demo-bruger-ID for at se en eksempelprofil.</div>
+      <div id="userCard" class="userCard muted">Indtast et demo-bruger-ID for at se en eksempelprofil.</div><div id="userBoundaryPreview" class="boundaryPreview hidden"></div>
       <p class="hint">Demo-profiler: <button class="textBtn" onclick="fillDemo('MS-1042')">MS-1042</button> eller <button class="textBtn" onclick="fillDemo('MS-2088')">MS-2088</button>.</p>
     </div>
+    <label class="check shareCheck"><input type="checkbox" id="shareNormalBoundaries" checked> Vedlæg mine almindelige grænser i anmodningen</label>
     <div id="emailMode" class="hidden">
       <label>Modtagerens e-mailadresse<input id="recipientEmail" type="email" placeholder="navn@eksempel.dk"></label>
       <div class="notice">Modtageren skal kunne læse hele aftalen og aktivt acceptere eller afvise. I denne prototype vises e-mailforløbet som en demo – rigtig sikker afsendelse og godkendelse kræver en serverløsning.</div>
@@ -70,15 +71,21 @@
 </section>
 
 <section id="boundaries" class="page">
-  <div class="heading"><div class="eyebrow">DIN TRYGHED</div><h1>Mine grænser</h1><p>Brug felterne som støtte til at sætte ord på dine behov. Du bestemmer selv, hvad du vil dele.</p></div>
-  <div class="panel"><label>Det får mig til at føle mig tryg<textarea id="safe" rows="3"></textarea></label><label>Det er mine grænser<textarea id="myLimits" rows="3"></textarea></label><label>Sådan kan andre bedst spørge mig<textarea id="howAsk" rows="2"></textarea></label><button class="primary" onclick="saveBoundaries()">Gem mine grænser</button></div>
+  <div class="heading"><div class="eyebrow">DIN TRYGHED</div><h1>Mine grænser</h1><p>Dine almindelige og intime grænser er adskilt. Du bestemmer selv, hvad du vil dele med en anden.</p></div>
+  <div class="boundaryGroup"><div class="boundaryTitle"><span class="symbol">✓</span><div><h2>Almindelige grænser</h2><p>Til almindelige aftaler, aktiviteter og tilladelser.</p></div></div>
+    <div class="panel"><label>Det får mig til at føle mig tryg<textarea id="normalSafe" rows="3"></textarea></label><label>Det er mine grænser<textarea id="normalLimits" rows="3"></textarea></label><label>Sådan kan andre bedst spørge mig<textarea id="normalHowAsk" rows="2"></textarea></label><button class="primary" onclick="saveBoundaries('normal')">Gem almindelige grænser</button></div>
+  </div>
+  <div class="boundaryGroup"><div class="boundaryTitle"><span class="symbol">♡</span><div><h2>Intime grænser · 18+</h2><p>Et særskilt, privat område for voksne. Del kun det, du selv ønsker.</p></div></div>
+    <div class="panel"><label>Det får mig til at føle mig tryg<textarea id="intimateSafe" rows="3"></textarea></label><label>Det er mine intime grænser<textarea id="intimateMyLimits" rows="3"></textarea></label><label>Sådan kan andre bedst spørge mig<textarea id="intimateHowAsk" rows="2"></textarea></label><button class="primary" onclick="saveBoundaries('intimate')">Gem intime grænser</button><p class="hint">Intime grænser vises kun i et intimt 18+-forløb, hvis du aktivt vælger at dele dem.</p></div>
+  </div>
+  <div class="notice">I denne prototype gemmes grænserne kun lokalt på din enhed. De bliver ikke automatisk synlige for andre brugere.</div>
 </section>
 
 <section id="archive" class="page">
-  <div class="heading"><div class="eyebrow">DIT OVERBLIK</div><h1>Mit arkiv</h1><p>Demo-anmodninger, modtagere og status gemmes lokalt i denne browser.</p></div>
+  <div class="heading"><div class="eyebrow">DIT OVERBLIK</div><h1>Mit arkiv</h1><p>Demo-anmodninger og status gemmes lokalt i denne browser. Begge arkivvisninger nedenfor er kun en lokal demonstration – de synkroniseres ikke mellem personer.</p></div>
   <div class="notice"><strong>Status og dokumentation:</strong> Manglende svar er altid kun “Afventer svar” – aldrig et ja. Accepterede demo-aftaler kan trækkes tilbage. Du kan udskrive en oversigt og vælge “Gem som PDF”.</div>
-  <div id="records" class="records"></div>
-  <div class="panel privacyPanel"><h2>Data og privatliv i testversionen</h2><p>Version 8.1 gemmer testdata lokalt i den browser, du bruger. Andre enheder kan ikke se dem. Brug kun opdigtede testoplysninger – ikke CPR-numre, følsomme oplysninger eller rigtige intime aftaler.</p><p>Der er endnu ingen automatisk sletning, sikker cloudlagring eller fælles brugeradgang. I en rigtig løsning skal opbevaringsperioder, adgang, eksport og sletning fastlægges og gennemgås juridisk.</p></div>
+  <div class="archiveColumns"><div><h2>Afsenderens arkiv</h2><div id="senderRecords" class="records"></div></div><div><h2>Modtagerens arkiv</h2><div id="receiverRecords" class="records"></div></div></div>
+  <div class="panel privacyPanel"><h2>Data og privatliv i testversionen</h2><p>Version 8.2 gemmer testdata lokalt i den browser, du bruger. Andre enheder kan ikke se dem. Brug kun opdigtede testoplysninger – ikke CPR-numre, følsomme oplysninger eller rigtige intime aftaler.</p><p>Der er endnu ingen automatisk sletning, sikker cloudlagring eller fælles brugeradgang. I en rigtig løsning skal opbevaringsperioder, adgang, eksport og sletning fastlægges og gennemgås juridisk.</p></div>
   <button class="outline danger" onclick="clearArchive()">Slet demoarkiv</button>
 </section>
 
@@ -88,10 +95,10 @@
   <div id="intimateForm" class="panel hidden"><h2>En konkret og frivillig aftale</h2><p class="hint">Et ja til én ting er ikke et ja til noget andet. Samtykke kan altid trækkes tilbage.</p><div class="step"><span>1</span><div><h2>Hvem skal modtage anmodningen?</h2><p>Du kan bruge et bruger-ID eller sende anmodningen via e-mail.</p></div></div>
     <div class="choice"><button id="intimateTabUser" class="choiceBtn selected" onclick="setIntimateRecipientMode('user')">Bruger-ID / navn</button><button id="intimateTabEmail" class="choiceBtn" onclick="setIntimateRecipientMode('email')">Send via e-mail</button></div>
     <div id="intimateUserMode"><label>Modtagerens bruger-ID<input id="intimateRecipient" placeholder="Fx MS-1042" oninput="lookupIntimateUser()"></label>
-      <div id="intimateUserCard" class="userCard muted">Indtast et demo-bruger-ID for at se en eksempelprofil.</div>
+      <div id="intimateUserCard" class="userCard muted">Indtast et demo-bruger-ID for at se en eksempelprofil.</div><div id="intimateBoundaryPreview" class="boundaryPreview hidden"></div>
       <p class="hint">Demo-profiler: <button class="textBtn" onclick="fillIntimateDemo('MS-1042')">MS-1042</button> eller <button class="textBtn" onclick="fillIntimateDemo('MS-2088')">MS-2088</button>.</p></div>
     <div id="intimateEmailMode" class="hidden"><label>Modtagerens e-mailadresse<input id="intimateEmail" type="email" placeholder="navn@eksempel.dk"></label><div class="notice">I denne prototype kan du oprette en e-mailkladde. Rigtig sikker afsendelse og godkendelse kræver en serverløsning.</div></div>
-    <div class="step"><span>2</span><div><h2>Hvad ønsker du at aftale?</h2><p>Vælg kun de punkter, I konkret har talt om.</p></div></div>
+    <label class="check shareCheck"><input type="checkbox" id="shareIntimateBoundaries" checked> Vedlæg mine intime grænser i anmodningen</label><div class="notice">Intime grænser er følsomme oplysninger. Del dem kun, hvis du er tryg ved det. I en rigtig løsning skal de deles via et sikkert, adgangsbeskyttet forløb – ikke almindelig e-mail.</div><div class="step"><span>2</span><div><h2>Hvad ønsker du at aftale?</h2><p>Vælg kun de punkter, I konkret har talt om.</p></div></div>
     <div class="checks"><label><input type="checkbox" value="Kys og nærhed"> Kys og nærhed</label><label><input type="checkbox" value="Berøring"> Berøring</label><label><input type="checkbox" value="Seksuel aktivitet"> Seksuel aktivitet</label><label><input type="checkbox" value="Billeder eller video"> Billeder eller video</label></div><label>Hvad er ikke okay?<textarea id="intimateLimits" rows="3"></textarea></label><label>Hvornår gælder aftalen? <select id="intimateExpiry"><option value="Kun den beskrevne situation">Kun den beskrevne situation</option><option value="Ingen slutdato">Ingen slutdato – indtil den trækkes tilbage</option><option value="Angivet slutdato">Angivet slutdato</option></select></label><label class="check"><input type="checkbox" id="intimateVoluntary"> Jeg bekræfter, at dette er frivilligt og uden pres.</label><button class="primary" onclick="saveIntimate()">Opret intim demo-anmodning →</button><p class="hint">Modtageren skal altid kunne sige nej. Et samtykke kan ændres eller trækkes tilbage.</p></div>
 </section>
 
@@ -144,7 +151,7 @@
 <article class="help"><h2>Trusler og chikane</h2><p>Information og rådgivning.</p><a href="https://stopchikane.nu/" target="_blank" rel="noopener">StopChikane ↗</a></article>
 </div></section>
 </main>
-<footer><span>MitSamtykke 8.1 · Testprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
+<footer><span>MitSamtykke 8.2 · Testprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
