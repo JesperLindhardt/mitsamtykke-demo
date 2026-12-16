@@ -10,6 +10,22 @@ const demoUsers={
 };
 const demoOrganizations={'ORG-1001':{name:'Holstebro Spejdergruppe',type:'Spejdergruppe',email:'kontakt.spejder@example.dk',contact:'Demo-gruppeleder'},'ORG-2002':{name:'Søndervang Skole',type:'Skole eller institution',email:'kontor.skole@example.dk',contact:'Demo-kontaktperson'}};
 let pageStack=['home'], navigatingFromPopState=false;
+function clearSensitiveRequest(){
+ currentRequest=null;
+ receiverDisclosureUnlocked=false;
+}
+function resetIntimateEntry(){
+ // Re-entering Intimt 18+ always starts at the age gate, never at an old request.
+ const gate=$('ageGate'), form=$('intimateForm'), age=$('ageCheck');
+ if(gate)gate.classList.remove('hidden');
+ if(form)form.classList.add('hidden');
+ if(age)age.checked=false;
+ ['intimateRecipient','intimateEmail','intimateLimits','intimateExpiry'].forEach(id=>{const el=$(id);if(el)el.value='';});
+ document.querySelectorAll('#intimateForm input[type="checkbox"]').forEach(el=>{el.checked=false;});
+ const card=$('intimateUserCard'); if(card)card.innerHTML='';
+ const boundary=$('intimateBoundaryPreview'); if(boundary){boundary.innerHTML='';boundary.classList.add('hidden');}
+ setIntimateRecipientMode('user');
+}
 function renderPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
  const target=$(id); if(!target)return;
@@ -21,13 +37,30 @@ function renderPage(id){
 }
 function showPage(id){
  if(!$(id))return;
+ if(id==='intimate'){
+   clearSensitiveRequest();
+   resetIntimateEntry();
+ }
+ if(id==='home' && pageStack[pageStack.length-1]==='approval')clearSensitiveRequest();
  if(pageStack[pageStack.length-1]!==id){
    pageStack.push(id);
    try{history.pushState({msPage:id},'', '#'+id);}catch(e){}
  }
  renderPage(id);
 }
+function returnHomeSafely(){
+ clearSensitiveRequest();
+ pageStack=['home'];
+ // Replace the current route so the app's own Back button cannot reopen a sensitive view.
+ try{history.replaceState({msPage:'home'},'', location.pathname+location.search);}catch(e){}
+ renderPage('home');
+}
 function appBack(){
+ const current=pageStack[pageStack.length-1]||'home';
+ if(current==='approval' || current==='intimate'){
+   returnHomeSafely();
+   return;
+ }
  if(pageStack.length>1){
    try{history.back();}catch(e){
      pageStack.pop();
@@ -35,9 +68,16 @@ function appBack(){
    }
  }else renderPage('home');
 }
-window.addEventListener('popstate',()=>{
+window.addEventListener('popstate',(event)=>{
+ const target=(event.state&&event.state.msPage)||'home';
+ // Browser Back/Forward must not restore an old consent screen or intimate draft.
+ if(target==='approval' || target==='intimate' || pageStack[pageStack.length-1]==='approval'){
+   returnHomeSafely();
+   return;
+ }
  if(pageStack.length>1)pageStack.pop();
- renderPage(pageStack[pageStack.length-1]||'home');
+ if(target==='home')clearSensitiveRequest();
+ renderPage(target||pageStack[pageStack.length-1]||'home');
 });
 
 function toggleMenu(){$('nav').classList.toggle('open')}
