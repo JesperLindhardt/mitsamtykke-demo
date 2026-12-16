@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#251b2d">
-<title>MitSamtykke 8.3</title>
+<title>MitSamtykke 9.0</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -140,7 +140,7 @@
   </div>
 </section>
 
-<section id="profile" class="page"><div class="heading"><div class="eyebrow">DIN PROFIL</div><h1>Min profil</h1><p>Opret en lokal demoprofil, så den kan findes via et eksempel-bruger-ID.</p></div><div class="panel"><label>Fulde navn<input id="profileName" placeholder="Dit navn"></label><label>Bruger-ID<input id="profileId" placeholder="Fx MS-3099"></label><label>E-mail<input id="profileEmail" type="email" placeholder="navn@eksempel.dk"></label><label>Profilbillede<input id="profilePhoto" type="file" accept="image/*"></label><div id="profilePreview" class="avatar large">Intet billede valgt</div><button class="primary" onclick="saveProfile()">Gem demo-profil</button><p class="notice">Profilbilleder og bruger-ID'er er ikke verificeret. Rigtig identitetskontrol kræver sikker backend og en gennemarbejdet verifikationsproces.</p></div></section>
+<section id="profile" class="page"><div class="heading"><div class="eyebrow">DIN PROFIL</div><h1>Min profil</h1><p>Opret en lokal demoprofil, så den kan findes via et eksempel-bruger-ID.</p></div><div class="panel"><label>Fulde navn<input id="profileName" placeholder="Dit navn"></label><label>Bruger-ID<input id="profileId" placeholder="Fx MS-3099"></label><label>E-mail<input id="profileEmail" type="email" placeholder="navn@eksempel.dk"></label><label>Civilstand (selvoplyst)<select id="profileCivilStatus"><option value="">Vælg civilstand</option><option value="Ugift / Single">Ugift / Single</option><option value="Gift">Gift</option><option value="Registreret partner">Registreret partner</option><option value="Samlevende">Samlevende</option><option value="Ønsker ikke at oplyse">Ønsker ikke at oplyse</option></select></label><p class="hint">Civilstand er selvoplyst og bliver ikke kontrolleret i denne prototype.</p><label>Profilbillede<input id="profilePhoto" type="file" accept="image/*"></label><div id="profilePreview" class="avatar large">Intet billede valgt</div><button class="primary" onclick="saveProfile()">Gem demo-profil</button><p class="notice">Profilbilleder og bruger-ID'er er ikke verificeret. Rigtig identitetskontrol kræver sikker backend og en gennemarbejdet verifikationsproces.</p></div></section>
 
 <section id="sos" class="page"><div class="heading"><div class="eyebrow">DU BEHØVER IKKE STÅ ALENE</div><h1>MitSamtykke SOS</h1><p>Hvis dine grænser er blevet overskredet, kan du søge hjælp. Ved akut fare: ring 112.</p></div><div class="helpGrid">
 <article class="help"><b>AKUT FARE</b><h2>112</h2><p>Ved akut behov for politi, ambulance eller brandvæsen.</p><a href="tel:112">Ring 112</a></article>
@@ -151,7 +151,7 @@
 <article class="help"><h2>Trusler og chikane</h2><p>Information og rådgivning.</p><a href="https://stopchikane.nu/" target="_blank" rel="noopener">StopChikane ↗</a></article>
 </div></section>
 </main>
-<footer><span>MitSamtykke 8.3 · Testprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
+<footer><span>MitSamtykke 9.0 · Testprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
