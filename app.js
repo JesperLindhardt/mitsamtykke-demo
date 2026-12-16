@@ -10,22 +10,94 @@ const demoUsers={
 };
 const demoOrganizations={'ORG-1001':{name:'Holstebro Spejdergruppe',type:'Spejdergruppe',email:'kontakt.spejder@example.dk',contact:'Demo-gruppeleder'},'ORG-2002':{name:'Søndervang Skole',type:'Skole eller institution',email:'kontor.skole@example.dk',contact:'Demo-kontaktperson'}};
 let pageStack=['home'], navigatingFromPopState=false;
+
+function toggleExpiryDate(selectId,wrapId,dateId){
+ const select=$(selectId),wrap=$(wrapId),date=$(dateId);
+ if(!select||!wrap||!date)return;
+ const active=select.value==='Angivet slutdato';
+ wrap.classList.toggle('hidden',!active);
+ date.required=active;
+ if(!active)date.value='';
+}
+function getExpiryValue(selectId,dateId){
+ const select=$(selectId);
+ if(!select)return '';
+ if(select.value!=='Angivet slutdato')return select.value;
+ const date=$(dateId);
+ if(!date||!date.value){toast('Vælg en slutdato.');date?.focus();return null;}
+ const chosen=new Date(date.value+'T23:59:59');
+ const today=new Date();today.setHours(0,0,0,0);
+ if(chosen<today){toast('Slutdatoen skal være i dag eller senere.');date.focus();return null;}
+ return 'Angivet slutdato: '+new Date(date.value+'T12:00:00').toLocaleDateString('da-DK');
+}
 function clearSensitiveRequest(){
  currentRequest=null;
  receiverDisclosureUnlocked=false;
 }
 function resetIntimateEntry(){
- // Re-entering Intimt 18+ always starts at the age gate, never at an old request.
  const gate=$('ageGate'), form=$('intimateForm'), age=$('ageCheck');
  if(gate)gate.classList.remove('hidden');
  if(form)form.classList.add('hidden');
  if(age)age.checked=false;
- ['intimateRecipient','intimateEmail','intimateLimits','intimateExpiry'].forEach(id=>{const el=$(id);if(el)el.value='';});
+ ['intimateRecipient','intimateEmail','intimateLimits','intimateExpiry','intimateExpiryDate'].forEach(id=>{const el=$(id);if(el)el.value='';});
  document.querySelectorAll('#intimateForm input[type="checkbox"]').forEach(el=>{el.checked=false;});
  const card=$('intimateUserCard'); if(card)card.innerHTML='';
  const boundary=$('intimateBoundaryPreview'); if(boundary){boundary.innerHTML='';boundary.classList.add('hidden');}
+ toggleExpiryDate('intimateExpiry','intimateExpiryDateWrap','intimateExpiryDate');
  setIntimateRecipientMode('user');
 }
+function renderPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+ const target=$(id); if(!target)return;
+ target.classList.add('show');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ $('nav').classList.remove('open');
+ if(id==='archive')renderArchive();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function showPage(id){
+ if(!$(id))return;
+ if(id==='intimate'){
+   clearSensitiveRequest();
+   resetIntimateEntry();
+ }
+ if(id==='home')clearSensitiveRequest();
+ if(pageStack[pageStack.length-1]!==id){
+   pageStack.push(id);
+   try{history.pushState({msPage:id},'', '#'+id);}catch(e){}
+ }
+ renderPage(id);
+}
+function returnHomeSafely(){
+ clearSensitiveRequest();
+ pageStack=['home'];
+ try{history.replaceState({msPage:'home'},'', location.pathname+location.search+'#home');}catch(e){}
+ renderPage('home');
+}
+function appBack(){
+ const current=pageStack[pageStack.length-1]||'home';
+ if(current==='approval' || current==='intimate'){
+   returnHomeSafely();
+   return;
+ }
+ if(pageStack.length>1){
+   try{history.back();}catch(e){
+     pageStack.pop();
+     renderPage(pageStack[pageStack.length-1]||'home');
+   }
+ }else renderPage('home');
+}
+window.addEventListener('popstate',(event)=>{
+ const target=(event.state&&event.state.msPage)||'home';
+ // Never restore a just-created or previously opened consent screen through phone/browser navigation.
+ if(target==='approval' || target==='intimate' || pageStack[pageStack.length-1]==='approval'){
+   returnHomeSafely();
+   return;
+ }
+ if(pageStack.length>1)pageStack.pop();
+ if(target==='home')clearSensitiveRequest();
+ renderPage(target||pageStack[pageStack.length-1]||'home');
+});
 function renderPage(id){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
  const target=$(id); if(!target)return;
@@ -95,9 +167,12 @@ function getRecords(){try{const current=JSON.parse(localStorage.getItem(STORE)||
 function saveRecords(r){localStorage.setItem(STORE,JSON.stringify(r))}
 function addHistory(record,event){record.history=record.history||[];record.history.push({event,at:new Date().toISOString(),display:new Date().toLocaleString('da-DK')})}
 function snapshot(kind,share){if(!share)return null;let b=getBoundaries()[kind]||{};return {kind,sharedAt:new Date().toISOString(),safe:b.safe||'',limits:b.limits||'',ask:b.ask||''}}
-function newRecord(data){let now=new Date();let r={...data,id:'MS-DEMO-'+now.getTime().toString().slice(-8),date:now.toLocaleString('da-DK'),createdAt:now.toISOString(),status:'Afventer svar – demo',history:[]};addHistory(r,'Anmodning oprettet');let all=getRecords();all.unshift(r);saveRecords(all);currentRequest=r;receiverDisclosureUnlocked=false;renderApproval()}
+function newRecord(data){let now=new Date();let r={...data,id:'MS-DEMO-'+now.getTime().toString().slice(-8),date:now.toLocaleString('da-DK'),createdAt:now.toISOString(),status:'Afventer svar – demo',history:[]};addHistory(r,'Anmodning oprettet');let all=getRecords();all.unshift(r);saveRecords(all);currentRequest=r;receiverDisclosureUnlocked=false;
+ pageStack=['home','approval'];
+ try{history.pushState({msPage:'approval',requestId:r.id},'', '#approval');}catch(e){}
+ renderApproval()}
 function createRequest(){let recipient='',recipientId='';if(recipientMode==='user'){recipientId=$('recipientId').value.trim().toUpperCase();if(!demoUsers[recipientId]){toast('Vælg en af demo-profilerne eller indtast et gyldigt demo-ID.');return}recipient=demoUsers[recipientId].name+' ('+recipientId+')'}else{recipient=$('recipientEmail').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient)){toast('Indtast en gyldig e-mailadresse.');return}}
- let detail=$('details').value.trim();if(!detail||!$('voluntary').checked){toast('Beskriv aftalen og bekræft frivillighed.');return}let share=$('shareNormalBoundaries').checked;newRecord({recipient,recipientId,method:recipientMode==='email'?'E-mail':'Bruger-ID',kind:$('kind').value,detail,limits:$('limits').value,expiry:$('expiry').value,senderBoundaries:snapshot('normal',share),boundaryKind:'normal',termsVersion:'8.3'});}
+ let detail=$('details').value.trim();if(!detail||!$('voluntary').checked){toast('Beskriv aftalen og bekræft frivillighed.');return}let expiry=getExpiryValue('expiry','expiryDate');if(expiry===null)return;let share=$('shareNormalBoundaries').checked;newRecord({recipient,recipientId,method:recipientMode==='email'?'E-mail':'Bruger-ID',kind:$('kind').value,detail,limits:$('limits').value,expiry,senderBoundaries:snapshot('normal',share),boundaryKind:'normal',termsVersion:'8.3'});}
 function renderApproval(){
  if(currentRequest?.kind==='Intimt 18+'&&!receiverDisclosureUnlocked){
   const s=currentRequest.senderCivilStatus||'';
@@ -155,15 +230,26 @@ function saveIntimate(){
    senderWarningConfirmed=window.confirm('Du er ved at indgå et intimt samtykke, selvom du har registreret dig som '+civilStatus.toLowerCase()+'. Ønsker du at fortsætte?');
    if(!senderWarningConfirmed){toast('Anmodningen blev ikke oprettet.');return}
  }
- newRecord({kind:'Intimt 18+',recipient,recipientId:id,method:intimateRecipientMode==='email'?'E-mail':'Bruger-ID',detail:checks.join(', '),limits:$('intimateLimits').value,expiry:$('intimateExpiry').value,senderBoundaries:snapshot('intimate',$('shareIntimateBoundaries').checked),boundaryKind:'intimate',termsVersion:'9.0',senderCivilStatus:civilStatus||'Ikke oplyst',senderCivilStatusType:civilStatus?'Selvoplyst':'Ikke oplyst',senderWarningConfirmed,receiverDisclosureViewedAt:null});
+ let expiry=getExpiryValue('intimateExpiry','intimateExpiryDate');if(expiry===null)return;newRecord({kind:'Intimt 18+',recipient,recipientId:id,method:intimateRecipientMode==='email'?'E-mail':'Bruger-ID',detail:checks.join(', '),limits:$('intimateLimits').value,expiry,senderBoundaries:snapshot('intimate',$('shareIntimateBoundaries').checked),boundaryKind:'intimate',termsVersion:'9.0',senderCivilStatus:civilStatus||'Ikke oplyst',senderCivilStatusType:civilStatus?'Selvoplyst':'Ikke oplyst',senderWarningConfirmed,receiverDisclosureViewedAt:null});
 }
 function setOrgMode(mode){orgMode=mode;selectedOrg=null;$('orgRegisteredMode').classList.toggle('hidden',mode!=='registered');$('orgManualMode').classList.toggle('hidden',mode!=='manual');$('orgTabRegistered').classList.toggle('selected',mode==='registered');$('orgTabManual').classList.toggle('selected',mode==='manual');if(mode==='registered')lookupOrg()}
 function fillOrgDemo(id){$('orgLookup').value=id;lookupOrg()}
 function lookupOrg(){let q=$('orgLookup').value.trim().toLowerCase();let found=Object.entries(demoOrganizations).find(([id,o])=>q&&(id.toLowerCase()===q||o.name.toLowerCase().includes(q)));selectedOrg=found?{id:found[0],...found[1]}:null;$('orgCard').innerHTML=selectedOrg?`<div class="avatar">⌂</div><div><strong>${escapeHtml(selectedOrg.name)}</strong><br>${selectedOrg.id} · ${escapeHtml(selectedOrg.type)}<br>Kontakt: ${escapeHtml(selectedOrg.contact)}<br><span class="unverified">Demoprofil – ikke verificeret</span></div>`:'<span class="muted">Ingen registreret demoprofil fundet. Prøv ORG-1001 eller ORG-2002 – eller vælg “Tilføj manuelt”.</span>'}
-function saveOrg(){let name='',contact='',email='',method='';if(orgMode==='registered'){if(!selectedOrg){toast('Find og vælg en demoorganisation, eller tilføj den manuelt.');return}name=selectedOrg.name;contact=selectedOrg.contact;email=selectedOrg.email;method='Registreret demoorganisation · '+selectedOrg.id}else{name=$('orgManualName').value.trim();contact=$('orgContact').value.trim();email=$('orgEmail').value.trim();method='Manuelt indtastet organisation';if(!name||!contact||!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast('Udfyld organisationsnavn, kontaktperson og en gyldig e-mail.');return}}let detail=$('orgDetails').value.trim();if(!detail||!$('orgVoluntary').checked){toast('Beskriv tilladelsen og bekræft frivillighed.');return}newRecord({kind:'Organisation · '+$('orgPermissionType').value,recipient:name,contact,contactEmail:email,method,orgType:$('orgType').value,detail,limits:$('orgLimits').value,expiry:$('orgExpiry').value,orgProfile:JSON.parse(localStorage.getItem('ms75_org_profile')||'null'),termsVersion:'8.3'});toast('Demo-anmodning gemt i arkivet. Ingen e-mail er sendt.')}
+function saveOrg(){let name='',contact='',email='',method='';if(orgMode==='registered'){if(!selectedOrg){toast('Find og vælg en demoorganisation, eller tilføj den manuelt.');return}name=selectedOrg.name;contact=selectedOrg.contact;email=selectedOrg.email;method='Registreret demoorganisation · '+selectedOrg.id}else{name=$('orgManualName').value.trim();contact=$('orgContact').value.trim();email=$('orgEmail').value.trim();method='Manuelt indtastet organisation';if(!name||!contact||!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast('Udfyld organisationsnavn, kontaktperson og en gyldig e-mail.');return}}let detail=$('orgDetails').value.trim();if(!detail||!$('orgVoluntary').checked){toast('Beskriv tilladelsen og bekræft frivillighed.');return}let expiry=getExpiryValue('orgExpiry','orgExpiryDate');if(expiry===null)return;newRecord({kind:'Organisation · '+$('orgPermissionType').value,recipient:name,contact,contactEmail:email,method,orgType:$('orgType').value,detail,limits:$('orgLimits').value,expiry,orgProfile:JSON.parse(localStorage.getItem('ms75_org_profile')||'null'),termsVersion:'8.3'});toast('Demo-anmodning gemt i arkivet. Ingen e-mail er sendt.')}
 function saveProfile(){let p={name:$('profileName').value.trim(),id:$('profileId').value.trim().toUpperCase(),email:$('profileEmail').value.trim(),civilStatus:$('profileCivilStatus').value,photo:photoData,identityVerification:'Ikke verificeret',ageVerification:'Ikke verificeret'};if(!p.name||!p.id){toast('Udfyld navn og bruger-ID.');return}localStorage.setItem(PROFILE_STORE,JSON.stringify(p));toast('Demoprofil gemt lokalt. Civilstand er selvoplyst.')}
 $('profilePhoto').addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{photoData=reader.result;$('profilePreview').innerHTML='<img alt="Valgt profilbillede" src="'+photoData+'">'};reader.readAsDataURL(f)});
 try{let p=JSON.parse(localStorage.getItem('ms74_profile')||'{}');$('profileName').value=p.name||'';$('profileId').value=p.id||'';$('profileEmail').value=p.email||'';$('profileCivilStatus').value=p.civilStatus||'';if(p.photo){photoData=p.photo;$('profilePreview').innerHTML='<img alt="Profilbillede" src="'+photoData+'">'}}catch(e){}
 function saveOrgProfile(){const p={legalName:$('orgLegalName').value.trim(),cvr:$('orgCvr').value.trim(),address:$('orgAddress').value.trim(),email:$('orgOfficialEmail').value.trim(),phone:$('orgPhone').value.trim(),responsible:$('orgResponsible').value.trim(),savedAt:new Date().toISOString()};if(!p.legalName){toast('Udfyld organisationens juridiske navn.');return}localStorage.setItem('ms75_org_profile',JSON.stringify(p));toast('Demoprofilen er gemt lokalt.')}
 try{const op=JSON.parse(localStorage.getItem('ms75_org_profile')||'null');if(op){$('orgLegalName').value=op.legalName||'';$('orgCvr').value=op.cvr||'';$('orgAddress').value=op.address||'';$('orgOfficialEmail').value=op.email||'';$('orgPhone').value=op.phone||'';$('orgResponsible').value=op.responsible||''}}catch(e){}
 loadBoundaries();
+
+['expiry','intimateExpiry','orgExpiry'].forEach((id)=>{
+ const select=$(id);
+ if(select){
+  const suffix=id==='expiry'?'':id==='intimateExpiry'?'intimate':'org';
+  const wrap=suffix? suffix+'ExpiryDateWrap':'expiryDateWrap';
+  const date=suffix? suffix+'ExpiryDate':'expiryDate';
+  select.addEventListener('change',()=>toggleExpiryDate(id,wrap,date));
+  toggleExpiryDate(id,wrap,date);
+ }
+});
