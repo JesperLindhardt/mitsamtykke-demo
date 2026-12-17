@@ -16,6 +16,8 @@ function toggleExpiryDate(selectId,wrapId,dateId){
  if(!select||!wrap||!date)return;
  const active=select.value==='Angivet slutdato';
  wrap.classList.toggle('hidden',!active);
+ wrap.style.display=active?'block':'none';
+ date.disabled=!active;
  date.required=active;
  if(!active)date.value='';
 }
@@ -24,7 +26,7 @@ function getExpiryValue(selectId,dateId){
  if(!select)return '';
  if(select.value!=='Angivet slutdato')return select.value;
  const date=$(dateId);
- if(!date||!date.value){toast('Vælg en slutdato.');date?.focus();return null;}
+ if(!date||!date.value){toast('Vælg en slutdato i datofeltet.');date?.focus();return null;}
  const chosen=new Date(date.value+'T23:59:59');
  const today=new Date();today.setHours(0,0,0,0);
  if(chosen<today){toast('Slutdatoen skal være i dag eller senere.');date.focus();return null;}
@@ -57,101 +59,35 @@ function renderPage(id){
 }
 function showPage(id){
  if(!$(id))return;
- if(id==='intimate'){
-   clearSensitiveRequest();
-   resetIntimateEntry();
- }
+ if(id==='intimate'){clearSensitiveRequest();resetIntimateEntry();}
  if(id==='home')clearSensitiveRequest();
- if(pageStack[pageStack.length-1]!==id){
-   pageStack.push(id);
-   try{history.pushState({msPage:id},'', '#'+id);}catch(e){}
- }
+ pageStack=[id];
+ try{history.pushState({msPage:id},'', '#'+id);}catch(e){}
  renderPage(id);
 }
 function returnHomeSafely(){
  clearSensitiveRequest();
  pageStack=['home'];
- try{history.replaceState({msPage:'home'},'', location.pathname+location.search+'#home');}catch(e){}
+ try{
+   history.replaceState({msPage:'home'},'',location.pathname+location.search+'#home');
+   history.pushState({msPage:'home'},'',location.pathname+location.search+'#home');
+ }catch(e){}
  renderPage('home');
 }
 function appBack(){
  const current=pageStack[pageStack.length-1]||'home';
- if(current==='approval' || current==='intimate'){
-   returnHomeSafely();
-   return;
- }
- if(pageStack.length>1){
-   try{history.back();}catch(e){
-     pageStack.pop();
-     renderPage(pageStack[pageStack.length-1]||'home');
-   }
- }else renderPage('home');
+ if(current==='approval'||current==='intimate'){returnHomeSafely();return;}
+ returnHomeSafely();
 }
-window.addEventListener('popstate',(event)=>{
+window.addEventListener('popstate',event=>{
  const target=(event.state&&event.state.msPage)||'home';
- // Never restore a just-created or previously opened consent screen through phone/browser navigation.
- if(target==='approval' || target==='intimate' || pageStack[pageStack.length-1]==='approval'){
-   returnHomeSafely();
-   return;
+ if(target==='approval'||target==='intimate'||pageStack.includes('approval')){
+   returnHomeSafely();return;
  }
- if(pageStack.length>1)pageStack.pop();
- if(target==='home')clearSensitiveRequest();
- renderPage(target||pageStack[pageStack.length-1]||'home');
-});
-function renderPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
- const target=$(id); if(!target)return;
- target.classList.add('show');
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
- $('nav').classList.remove('open');
- if(id==='archive')renderArchive();
- window.scrollTo({top:0,behavior:'smooth'});
-}
-function showPage(id){
- if(!$(id))return;
- if(id==='intimate'){
-   clearSensitiveRequest();
-   resetIntimateEntry();
- }
- if(id==='home' && pageStack[pageStack.length-1]==='approval')clearSensitiveRequest();
- if(pageStack[pageStack.length-1]!==id){
-   pageStack.push(id);
-   try{history.pushState({msPage:id},'', '#'+id);}catch(e){}
- }
- renderPage(id);
-}
-function returnHomeSafely(){
  clearSensitiveRequest();
  pageStack=['home'];
- // Replace the current route so the app's own Back button cannot reopen a sensitive view.
- try{history.replaceState({msPage:'home'},'', location.pathname+location.search);}catch(e){}
  renderPage('home');
-}
-function appBack(){
- const current=pageStack[pageStack.length-1]||'home';
- if(current==='approval' || current==='intimate'){
-   returnHomeSafely();
-   return;
- }
- if(pageStack.length>1){
-   try{history.back();}catch(e){
-     pageStack.pop();
-     renderPage(pageStack[pageStack.length-1]||'home');
-   }
- }else renderPage('home');
-}
-window.addEventListener('popstate',(event)=>{
- const target=(event.state&&event.state.msPage)||'home';
- // Browser Back/Forward must not restore an old consent screen or intimate draft.
- if(target==='approval' || target==='intimate' || pageStack[pageStack.length-1]==='approval'){
-   returnHomeSafely();
-   return;
- }
- if(pageStack.length>1)pageStack.pop();
- if(target==='home')clearSensitiveRequest();
- renderPage(target||pageStack[pageStack.length-1]||'home');
 });
-
 function toggleMenu(){$('nav').classList.toggle('open')}
 function toast(s){$('toast').textContent=s;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2800)}
 function setRecipientMode(mode){recipientMode=mode;$('userMode').classList.toggle('hidden',mode!=='user');$('emailMode').classList.toggle('hidden',mode!=='email');$('tabUser').classList.toggle('selected',mode==='user');$('tabEmail').classList.toggle('selected',mode==='email')}
