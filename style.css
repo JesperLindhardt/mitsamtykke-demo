@@ -22,3 +22,4 @@
 #nav{margin-left:0}
 .record .lockedBadge{display:inline-block;margin:7px 0;padding:4px 9px;border-radius:20px;background:#f3e8ec;color:#784d5e;font-size:10px;font-weight:700}
 @media(max-width:700px){.top{flex-wrap:wrap}.backButton{margin-left:auto}.menu{margin-left:0}}
+\n/* 9.4 – archive search/filter controls */\n.archiveTools{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:18px 0}.archiveTools .hint{grid-column:1/-1;margin:0}@media(max-width:600px){.archiveTools{grid-template-columns:1fr}}\n
