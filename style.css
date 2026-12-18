@@ -39,3 +39,7 @@
 .reviewDialog .actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .reviewDialog button{white-space:normal}
 @media(max-width:520px){.reviewDialog{padding:20px}.reviewDialog .actions button{width:100%}}
+
+/* 9.6 – udløbne aftaler og udløbspåmindelser */
+.expiredPanel{margin-top:22px}
+.expiryReminder{margin:12px 0;padding:12px}
