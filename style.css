@@ -22,4 +22,20 @@
 #nav{margin-left:0}
 .record .lockedBadge{display:inline-block;margin:7px 0;padding:4px 9px;border-radius:20px;background:#f3e8ec;color:#784d5e;font-size:10px;font-weight:700}
 @media(max-width:700px){.top{flex-wrap:wrap}.backButton{margin-left:auto}.menu{margin-left:0}}
-\n/* 9.4 – archive search/filter controls */\n.archiveTools{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:18px 0}.archiveTools .hint{grid-column:1/-1;margin:0}@media(max-width:600px){.archiveTools{grid-template-columns:1fr}}\n
+
+
+/* 9.5 – agreement review screen */
+.archiveTools{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:18px 0}
+.archiveTools .hint{grid-column:1/-1;margin:0}
+@media(max-width:600px){.archiveTools{grid-template-columns:1fr}}
+.reviewBackdrop{position:fixed;inset:0;background:rgba(28,20,31,.64);z-index:1000;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.reviewDialog{background:#fffaf9;color:#302633;border-radius:18px;max-width:680px;width:100%;max-height:92vh;overflow:auto;padding:28px;box-shadow:0 20px 70px rgba(0,0,0,.25)}
+.reviewDialog h2{margin:8px 0 10px;color:#50394d;font-size:clamp(24px,4vw,32px)}
+.reviewIntro{color:#655b67;font-size:14px}
+.reviewSummary{display:grid;grid-template-columns:1fr;gap:5px;margin:20px 0}
+.reviewSummary dt{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#896879;font-weight:700;margin-top:8px}
+.reviewSummary dd{margin:0;padding:10px 12px;border:1px solid #eadde3;border-radius:8px;background:#fff;font-size:14px;overflow-wrap:anywhere}
+.reviewNotice{margin:16px 0;padding:12px}
+.reviewDialog .actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.reviewDialog button{white-space:normal}
+@media(max-width:520px){.reviewDialog{padding:20px}.reviewDialog .actions button{width:100%}}
