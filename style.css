@@ -42,3 +42,16 @@
 
 /* 9.6 – udløbne aftaler og udløbspåmindelser */
 .expiredPanel{margin-top:22px}.expiryReminder{margin:12px 0;padding:12px}
+
+/* MitSamtykke 9.7 */
+.sexualPreferences{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:14px 0}
+.sexualItem{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff}
+.sexualItem summary{font-weight:700;cursor:pointer}
+.sexualItem label{display:block;margin-top:8px;font-size:13px}
+.sexualItem select{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit}
+.savedProfile{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.savedProfile img{width:54px;height:54px;object-fit:cover;border-radius:50%}
+.savedProfile .avatar{width:54px;height:54px;flex:0 0 54px}
+.savedProfile small{display:block;color:var(--muted)}
+
+.profileMiniPhoto{width:48px;height:48px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px}
