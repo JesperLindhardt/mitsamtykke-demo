@@ -55,3 +55,14 @@
 .savedProfile small{display:block;color:var(--muted)}
 
 .profileMiniPhoto{width:48px;height:48px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px}
+
+/* 9.7.1 profile lock and controls */
+.profileActions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.profileActions [hidden]{display:none!important}
+#profileStatus{margin:8px 0 16px}
+#profile input:disabled,#profile textarea:disabled,#profile select:disabled{opacity:.72;background:#f1f3f5;cursor:not-allowed}
+.sexualPreferences{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.sexualItem{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.sexualItem summary{cursor:pointer;font-weight:700}
+.sexualItem label{display:block;margin:10px 0}
+.sexualItem select{display:block;width:100%;margin-top:5px}
