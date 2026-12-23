@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#251b2d">
-<title>MitSamtykke 9.8.2</title>
+<title>MitSamtykke 9.8.3</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
 <style>input[type="date"]{display:block;width:100%;min-height:44px;padding:10px;border:1px solid var(--line,#ccc);border-radius:10px;font:inherit;background:var(--surface,#fff);color:inherit;margin-top:6px}</style><style>input[type=date]{display:block;width:100%;min-height:46px;padding:10px;border:1px solid #c9c1ce;border-radius:10px;font:inherit;background:#fff;color:#222;margin-top:8px;cursor:pointer}label[id$="DateWrap"]{margin-top:12px}</style></head>
 <body>
@@ -89,7 +89,7 @@
   <div class="notice"><strong>Status og dokumentation:</strong> Manglende svar er altid kun “Afventer svar” – aldrig et ja. Accepterede demo-aftaler kan trækkes tilbage. Du kan udskrive en oversigt og vælge “Gem som PDF”.</div>
   <div class="archiveTools panel"><label>Søg i arkivet<input id="archiveSearch" type="search" placeholder="Søg på modtager, type, reference eller beskrivelse" oninput="renderArchive()"></label><label>Filtrér status<select id="archiveStatus" onchange="renderArchive()"><option value="">Alle statusser</option><option>Afventer svar – demo</option><option>Accepteret – demo</option><option>Afvist – demo</option><option>Tilbagekaldt – demo</option><option>Udløbet – demo</option></select></label><p class="hint">Filtrene ændrer kun visningen – de sletter eller ændrer ikke arkivposter.</p></div><div class="archiveColumns"><div><h2>Afsenderens arkiv</h2><div id="senderRecords" class="records"></div></div><div><h2>Modtagerens arkiv</h2><div id="receiverRecords" class="records"></div></div></div>
   <section class="panel expiredPanel"><h2>Udløbne samtykker</h2><p class="hint">Aftaler, hvis angivne slutdato er passeret. De flyttes hertil, men slettes ikke. Hændelsesloggen bevares.</p><div id="expiredRecords" class="records"></div></section>
-  <div class="panel privacyPanel"><h2>Data og privatliv i testversionen</h2><p>Version 9.8.2 gemmer testdata lokalt i den browser, du bruger. Andre enheder kan ikke se dem. Brug kun opdigtede testoplysninger – ikke CPR-numre, følsomme oplysninger eller rigtige intime aftaler.</p><p>Der er endnu ingen automatisk sletning, sikker cloudlagring eller fælles brugeradgang. I en rigtig løsning skal opbevaringsperioder, adgang, eksport og sletning fastlægges og gennemgås juridisk.</p></div>
+  <div class="panel privacyPanel"><h2>Data og privatliv i testversionen</h2><p>Version 9.8.3 gemmer testdata lokalt i den browser, du bruger. Andre enheder kan ikke se dem. Brug kun opdigtede testoplysninger – ikke CPR-numre, følsomme oplysninger eller rigtige intime aftaler.</p><p>Der er endnu ingen automatisk sletning, sikker cloudlagring eller fælles brugeradgang. I en rigtig løsning skal opbevaringsperioder, adgang, eksport og sletning fastlægges og gennemgås juridisk.</p></div>
   <button class="outline danger" onclick="clearArchive()">Slet demoarkiv</button>
 </section>
 
@@ -155,7 +155,7 @@
 <article class="help"><h2>Trusler og chikane</h2><p>Information og rådgivning.</p><a href="https://stopchikane.nu/" target="_blank" rel="noopener">StopChikane ↗</a></article>
 </div></section>
 </main>
-<footer><span>MitSamtykke 9.8.2 · Testprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
+<footer><span>MitSamtykke 9.8.3 · Testprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>

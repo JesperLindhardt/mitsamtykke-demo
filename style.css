@@ -58,15 +58,15 @@
 
 .sexualChoices{display:grid;gap:10px;padding:10px 0}.sexualChoice{border:1px solid var(--line);border-radius:10px;padding:10px;margin:0}.sexualChoice legend{font-weight:650;padding:0 4px}.sexualOptions{display:flex;flex-wrap:wrap;gap:8px}.sexualOptions label{display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:18px;padding:7px 10px;cursor:pointer;font-size:.9rem}.sexualOptions input{accent-color:var(--primary)}
 
-/* 9.8.2 – tydelige hovedvalg og udfoldelige undergrupper */
+/* 9.8.3 – hovedvalg med udfoldelige BDSM- og rollespilsundergrupper */
 #sexualPreferences{display:block}
 #sexualPreferences .sexualChoice{margin:8px 0;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
 #sexualPreferences .sexualChoice legend{font-weight:650;padding:0 4px}
 #sexualPreferences .sexualOptions{display:flex;flex-wrap:wrap;gap:7px}
-#sexualPreferences .sexualOptions label{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:18px;padding:6px 9px;margin:0;cursor:pointer}
-#sexualPreferences .sexualOptions input{accent-color:var(--primary)}
+#sexualPreferences .sexualOptions label{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:18px;padding:6px 9px;margin:0;cursor:pointer;font-size:12px}
+#sexualPreferences .sexualOptions input{accent-color:var(--rose);width:16px;height:16px}
 .sexualCategory{margin:12px 0;border:1px solid var(--line);border-radius:11px;background:#fff;padding:10px}
 .sexualCategoryToggle{display:flex!important;align-items:center;gap:9px;margin:0!important;font-size:15px!important;cursor:pointer}
-.sexualCategoryToggle input{width:18px;height:18px;accent-color:var(--primary)}
+.sexualCategoryToggle input{width:18px;height:18px;accent-color:var(--rose)}
 .sexualSubgroup{margin:8px 0 0 24px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fbfcfe}
 .sexualSubgroup.hidden{display:none!important}
