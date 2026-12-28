@@ -1,5 +1,5 @@
 {
-  "name": "MitSamtykke 9.0",
+  "name": "MitSamtykke 10.0",
   "short_name": "MitSamtykke",
   "start_url": "./index.html",
   "display": "standalone",
@@ -13,5 +13,5 @@
       "purpose": "any maskable"
     }
   ],
-  "version": "9.3"
+  "version": "10.0"
 }
