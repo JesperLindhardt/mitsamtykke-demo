@@ -70,3 +70,13 @@
 .sexualCategoryToggle input{width:18px;height:18px;accent-color:var(--rose)}
 .sexualSubgroup{margin:8px 0 0 24px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fbfcfe}
 .sexualSubgroup.hidden{display:none!important}
+
+/* MitSamtykke 9.9 – profil, kamera og sammenligning */
+.photoActions{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
+.photoActions label{display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+#profilePreview{overflow:hidden;display:flex;align-items:center;justify-content:center}
+#profilePreview img{width:100%;height:100%;max-width:180px;max-height:180px;object-fit:cover;border-radius:50%}
+.sharedPrefs{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+.sharedPrefs th,.sharedPrefs td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.sharedPrefs th{font-weight:700}
+.tableWrap{overflow-x:auto}
