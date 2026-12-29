@@ -396,8 +396,10 @@ function saveProfile(){
  }
  const name=$('profileName').value.trim(),email=$('profileEmail').value.trim();
  if(!name){toast('Udfyld dit navn.');return}
- const b={safe:$('profileNormalSafe').value.trim(),limits:$('profileNormalLimits').value.trim(),ask:$('profileNormalAsk').value.trim()};
- if(!b.safe||!b.limits||!b.ask){toast('Udfyld de tre felter under “Mine almindelige grænser” her på profilsiden.');return}
+ const storedNormal=getBoundaries().normal||{};
+ const b={safe:$('profileNormalSafe').value.trim()||$('normalSafe').value.trim()||String(storedNormal.safe||'').trim(),limits:$('profileNormalLimits').value.trim()||$('normalLimits').value.trim()||String(storedNormal.limits||'').trim(),ask:$('profileNormalAsk').value.trim()||$('normalHowAsk').value.trim()||String(storedNormal.ask||'').trim()};
+ if(!b.safe||!b.limits||!b.ask){toast('Udfyld alle tre almindelige grænser: tryghed, egne grænser og hvordan andre bedst spørger dig.');return}
+ $('profileNormalSafe').value=b.safe;$('profileNormalLimits').value=b.limits;$('profileNormalAsk').value=b.ask;
  const allBoundaries=getBoundaries();allBoundaries.normal=b;localStorage.setItem(BOUNDARY_STORE,JSON.stringify(allBoundaries));
  let list=getSavedProfiles();const existing=list.find(x=>x.type==='private');let p={type:'private',name,id:existing?.id||$('profileId').value.trim().toUpperCase()||newProfileId(),email,civilStatus:$('profileCivilStatus').value,description:$('profileDescription').value.trim(),photo:photoData,preferences:getBoundaries().intimate?.sexual||{},normalBoundaries:b,identityVerification:'Ikke verificeret',ageVerification:'Ikke verificeret'};
  $('profileId').value=p.id;
