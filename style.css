@@ -106,11 +106,8 @@
 .recordActions input[type=file]{display:none}
 
 
-/* MitSamtykke 10.4 – forenklet navigation */
-.top{gap:16px}
-#nav{align-items:center;gap:5px}
-#nav>button{white-space:nowrap}
-.navGroup{position:relative;color:#e8dfe8;font-size:12px}
+/* 10.4: grouped navigation and inline profile boundaries */
+.navGroup{position:relative;color:#eee;font-size:12px}
 .navGroup>summary{list-style:none;cursor:pointer;padding:8px 12px;border-radius:20px;font-weight:600;white-space:nowrap}
 .navGroup>summary::-webkit-details-marker{display:none}
 .navGroup>summary::after{content:"⌄";margin-left:7px;color:var(--gold)}
@@ -118,12 +115,6 @@
 .navSubmenu{position:absolute;right:0;top:calc(100% + 8px);min-width:205px;padding:7px;background:#302337;border:1px solid #ffffff25;border-radius:12px;box-shadow:0 12px 30px #160f1d55;display:grid;gap:3px;z-index:20}
 .navSubmenu button{width:100%;text-align:left;border-radius:7px;padding:10px 12px}
 .navSubmenu button.active{background:#ffffff1a;color:#fff}
-button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #e5c994;outline-offset:3px}
-button{min-height:40px}
-@media(max-width:850px){
- #nav{align-items:stretch;gap:4px}
- .navGroup{width:100%}
- .navGroup>summary{border-radius:8px;padding:11px 12px}
- .navSubmenu{position:static;box-shadow:none;border:0;border-left:2px solid #8e6d82;border-radius:0;margin:3px 0 7px 12px;padding:3px 5px;background:#ffffff0b}
- .navSubmenu button{text-align:left;padding:10px 12px}
-}
+#profileNormalSafe,#profileNormalLimits,#profileNormalAsk{min-height:76px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e5c994;outline-offset:3px}
+@media(max-width:850px){.navGroup{width:100%}.navGroup>summary{border-radius:8px;padding:11px 12px}.navSubmenu{position:static;box-shadow:none;border:0;border-left:2px solid #8e6d82;border-radius:0;margin:3px 0 7px 12px;padding:3px 5px;background:#ffffff0b}.navSubmenu button{text-align:left;padding:10px 12px}}

@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#251b2d">
 <title>MitSamtykke 10.4</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
-</head>
+<style>input[type="date"]{display:block;width:100%;min-height:44px;padding:10px;border:1px solid var(--line,#ccc);border-radius:10px;font:inherit;background:var(--surface,#fff);color:inherit;margin-top:6px}</style><style>input[type=date]{display:block;width:100%;min-height:46px;padding:10px;border:1px solid #c9c1ce;border-radius:10px;font:inherit;background:#fff;color:#222;margin-top:8px;cursor:pointer}label[id$="DateWrap"]{margin-top:12px}</style></head>
 <body>
 <header class="top">
   <a class="brand" href="#" onclick="showPage('home');return false"><span class="mark">M</span><span>MitSamtykke<small>RESPEKT · FRIVILLIGHED · TYDELIGHED</small></span></a>
@@ -15,21 +15,15 @@
     <button data-page="create" onclick="showPage('create')">Opret samtykke</button>
     <button data-page="archive" onclick="showPage('archive')">Mit arkiv</button>
     <button data-page="intimate" onclick="showPage('intimate')">Intimt 18+</button>
-    <details class="navGroup" data-nav-group="personal">
-      <summary>Min profil &amp; tryghed</summary>
-      <div class="navSubmenu">
-        <button data-page="profile" onclick="showPage('profile')">Min profil</button>
-        <button data-page="boundaries" onclick="showPage('boundaries')">Mine grænser</button>
-      </div>
-    </details>
-    <details class="navGroup" data-nav-group="more">
-      <summary>Organisation &amp; hjælp</summary>
-      <div class="navSubmenu">
-        <button data-page="workspace" onclick="showPage('workspace')">Deling &amp; team</button>
-        <button data-page="org" onclick="showPage('org')">Organisationer</button>
-        <button data-page="sos" onclick="showPage('sos')">SOS – find hjælp</button>
-      </div>
-    </details>
+    <details class="navGroup"><summary>Min profil &amp; tryghed</summary><div class="navSubmenu">
+      <button data-page="profile" onclick="showPage('profile')">Min profil</button>
+      <button data-page="boundaries" onclick="showPage('boundaries')">Mine grænser</button>
+    </div></details>
+    <details class="navGroup"><summary>Organisation &amp; hjælp</summary><div class="navSubmenu">
+      <button data-page="workspace" onclick="showPage('workspace')">Deling &amp; team</button>
+      <button data-page="org" onclick="showPage('org')">Organisationer</button>
+      <button data-page="sos" onclick="showPage('sos')">SOS – find hjælp</button>
+    </div></details>
   </nav>
 </header>
 <main>
@@ -196,8 +190,12 @@
 <input id="profilePhoto" type="file" accept="image/*" class="hidden"><input id="profileCamera" type="file" accept="image/*" capture="user" class="hidden">
 <div id="profilePreview" class="avatar large">Intet billede valgt</div>
 <button class="primary" onclick="saveProfile()">Gem profil</button>
-<hr><h2>Mine grænser</h2><p>Almindelige grænser skal være udfyldt, før en privat profil kan gemmes. Du kan altid rette dem senere.</p>
-<div class="notice">Udfyld dem under <strong>Mine grænser</strong> og gem. Intimt 18+ er frivilligt og kan aktiveres senere.</div>
+<hr><h2>Mine almindelige grænser</h2>
+<p>Udfyld dem her som en del af profiloprettelsen. Du kan altid ændre dem senere under <strong>Min profil &amp; tryghed → Mine grænser</strong>.</p>
+<div class="notice">Disse tre felter er nødvendige for at oprette en privatprofil. Intime 18+-grænser er frivillige og oprettes separat, hvis du ønsker at bruge den funktion.</div>
+<label>Det får mig til at føle mig tryg<textarea id="profileNormalSafe" rows="2" placeholder="Hvad hjælper dig med at føle dig tryg?"></textarea></label>
+<label>Det er mine grænser<textarea id="profileNormalLimits" rows="2" placeholder="Hvad ønsker du ikke, eller hvad skal respekteres?"></textarea></label>
+<label>Sådan kan andre bedst spørge mig<textarea id="profileNormalAsk" rows="2" placeholder="Hvordan vil du helst have, at andre spørger dig?"></textarea></label>
 <hr><h2>Mine gemte profiler</h2><p class="hint">Profiler gemmes kun på denne enhed og er ikke offentlige eller verificerede.</p><div id="savedProfiles" class="savedProfiles"></div>
 <p class="notice">Profilbilleder og bruger-ID'er er ikke verificeret. Dette er en lokal testprototype.</p></div></section>
 
