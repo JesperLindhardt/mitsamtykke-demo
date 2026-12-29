@@ -92,13 +92,13 @@
 .profileSwitch.selected{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 15%,transparent)}
 .profileMiniPhoto{width:64px;height:64px;object-fit:cover;border-radius:50%;flex:none}
 
-/* MitSamtykke 10.2 – arkivfiltre og profilspor */
+/* MitSamtykke 10.3 – arkivfiltre og profilspor */
 .archiveTools{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;align-items:end}
 .archiveTools .hint{grid-column:1/-1;margin:0}
 .recordProfile{display:block;color:var(--muted);font-weight:600;margin-top:5px}
 #archiveProfileCounts{font-weight:600}
 
-/* MitSamtykke 10.2 – billedkobling og arkivfiltre */
+/* MitSamtykke 10.3 – billedkobling og arkivfiltre */
 .archiveTools{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;align-items:end}
 .recordImage{display:flex;align-items:center;gap:12px;margin:12px 0;padding:10px;border:1px solid var(--line);border-radius:12px}
 .recordImage img{width:88px;height:88px;object-fit:cover;border-radius:8px}
