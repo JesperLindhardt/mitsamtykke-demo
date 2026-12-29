@@ -56,6 +56,11 @@ function renderPage(id){
  const target=$(id); if(!target)return;
  target.classList.add('show');
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ document.querySelectorAll('.navGroup').forEach(group=>{
+   const containsCurrent=!!group.querySelector(`button[data-page="${id}"]`);
+   group.open=containsCurrent;
+   group.classList.toggle('hasActive',containsCurrent);
+ });
  $('nav').classList.remove('open');
  if(id==='archive')renderArchive();
  window.scrollTo({top:0,behavior:'smooth'});
