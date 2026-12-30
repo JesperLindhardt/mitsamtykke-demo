@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#251b2d">
-<title>MitSamtykke 10.8</title>
+<title>MitSamtykke 10.9</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
 <style>input[type="date"]{display:block;width:100%;min-height:44px;padding:10px;border:1px solid var(--line,#ccc);border-radius:10px;font:inherit;background:var(--surface,#fff);color:inherit;margin-top:6px}</style><style>input[type=date]{display:block;width:100%;min-height:46px;padding:10px;border:1px solid #c9c1ce;border-radius:10px;font:inherit;background:#fff;color:#222;margin-top:8px;cursor:pointer}label[id$="DateWrap"]{margin-top:12px}</style><style>
 #nav button.navPrimary{font-weight:750;border:1px solid var(--accent,#8b5a82);background:var(--surface,#fff);box-shadow:0 2px 8px rgba(37,27,45,.10)}
@@ -24,6 +24,7 @@
     <details class="navGroup"><summary>Min profil &amp; tryghed</summary><div class="navSubmenu">
       <button data-page="profile" onclick="showPage('profile')">Min profil</button>
       <button data-page="boundaries" onclick="showPage('boundaries')">Mine grænser</button>
+      <button data-page="privacy" onclick="showPage('privacy')">Data &amp; privatliv</button>
     </div></details>
     <details class="navGroup"><summary>Organisation &amp; hjælp</summary><div class="navSubmenu">
       <button data-page="workspace" onclick="showPage('workspace')">Deling &amp; team</button>
@@ -98,6 +99,25 @@
 </section>
 
 
+
+
+<section id="privacy" class="page">
+ <div class="heading"><div class="eyebrow">DATA &amp; PRIVATLIV</div><h1>Mine data</h1><p>Få overblik over de oplysninger, denne prototype gemmer på din enhed.</p></div>
+ <div class="panel">
+  <h2>Sådan opbevares dine data</h2>
+  <p>MitSamtykke 10.9 er fortsat en lokal prototype. Profil, grænser, demo-aftaler og organisationsoplysninger gemmes i browserens lokale lager på denne enhed. De synkroniseres ikke automatisk med andre enheder.</p>
+  <div class="notice"><strong>Brug kun opdigtede testoplysninger.</strong> Lokal lagring er ikke det samme som en sikker, serverbaseret konto. Andre med adgang til denne browser eller enheden kan muligvis få adgang til oplysningerne.</div>
+  <hr>
+  <h2>Eksportér dine lokale appdata</h2>
+  <p>Hent en JSON-fil med MitSamtykkes lokale data, så du kan gemme en kopi. Filen kan indeholde profiloplysninger, grænser og demo-historik. Opbevar den forsvarligt.</p>
+  <button class="primary" type="button" onclick="exportAllLocalData()">Eksportér mine data ↓</button>
+  <hr>
+  <h2>Slet lokale appdata</h2>
+  <p>Dette sletter MitSamtykkes gemte data i den aktuelle browser på denne enhed. Det kan ikke fortrydes. Det påvirker ikke data på andre enheder.</p>
+  <button class="outline danger" type="button" onclick="deleteAllLocalData()">Slet alle lokale MitSamtykke-data</button>
+  <p class="hint">Du kan også rydde browserens data via browserens egne indstillinger. Det kan fjerne appdata og offline-cache.</p>
+ </div>
+</section>
 
 <section id="invite" class="page">
  <div class="heading"><div class="eyebrow">DU HAR MODTAGET EN INVITATION</div><h1>Du bestemmer selv</h1><p class="hint">Det er helt frivilligt at gå videre. Du behøver ikke forklare, hvis du siger nej.</p></div>

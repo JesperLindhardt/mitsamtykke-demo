@@ -465,3 +465,33 @@ if(!getSavedProfiles().length){profileOnboardingGuard();toast('Velkommen! Opret 
 
 // Vis modtagerens invitationsside, hvis appen åbnes via et invitationslink.
 if(location.hash.startsWith('#invite=')){openInviteFromHash();}
+
+
+// 10.9 – lokal dataeksport og sletning. Omfatter kun MitSamtykkes egne ms*-nøgler.
+function getMitSamtykkeStorageSnapshot(){
+ const data={};
+ for(let i=0;i<localStorage.length;i++){
+  const key=localStorage.key(i);
+  if(key && key.startsWith('ms')){
+   try{data[key]=JSON.parse(localStorage.getItem(key));}
+   catch(e){data[key]=localStorage.getItem(key);}
+  }
+ }
+ return data;
+}
+function exportAllLocalData(){
+ const payload={app:'MitSamtykke',version:'10.9',exportedAt:new Date().toISOString(),scope:'Lokale browserdata med nøgler, der begynder med ms',demo:true,notice:'Eksport fra lokal prototype. Ikke verificeret eller juridisk dokumentation.',data:getMitSamtykkeStorageSnapshot()};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='MitSamtykke_mine_data_10.9.json';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ toast('Din dataeksport er hentet. Opbevar filen forsvarligt.');
+}
+function deleteAllLocalData(){
+ const ok=confirm('Er du sikker? Alle MitSamtykke-data i denne browser på denne enhed bliver slettet. Handlingen kan ikke fortrydes.');
+ if(!ok)return;
+ const keys=[];for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key&&key.startsWith('ms'))keys.push(key)}
+ keys.forEach(key=>localStorage.removeItem(key));
+ alert('De lokale MitSamtykke-data er slettet fra denne enhed. Appen genindlæses nu.');
+ location.reload();
+}
