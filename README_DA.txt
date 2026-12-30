@@ -1,49 +1,79 @@
-MIT SAMTYKKE 9.0 – TESTPROTOTYPE
+MitSamtykke 11.0 – teknisk grundstruktur og forberedelse
 
-VIDEREFØRT FRA 8.3
-- Eksisterende sider, navigation, almindelige samtykker, Intimt 18+, Mine grænser, arkiv, SOS og organisationsområde er bevaret i denne prototype.
-- Eksisterende lokale data-nøgler er bevaret, så samme browserprofil kan fortsætte med tidligere 8.3-demodata.
+Bygger videre på den testede MitSamtykke 10.5.
 
-NYT I 9.0
-- Profilen har et civilstandsfelt: Ugift / Single, Gift, Registreret partner, Samlevende eller Ønsker ikke at oplyse.
-- Civilstand er selvoplyst. Den er ikke verificeret og kan være forkert.
-- Ved afsendelse af et intimt samtykke vises en bekræftelsesdialog, hvis afsenderens profil er Gift, Registreret partner eller Samlevende.
-- Før modtageren ser indholdet af en intim anmodning, vises afsenderens selvoplyste civilstand eller beskeden: "Denne bruger har ikke oplyst sin civilstand."
-- Modtageren kan vælge at åbne anmodningen eller sige nej tak.
-- Lokalt demoarkiv gemmer afsenderens civilstandsoplysning, om advarslen blev bekræftet, og tidspunktet hvor modtageren valgte at åbne oplysningen/anmodningen.
+Nyt i 10.8:
+- Hver ny demoanmodning får en unik reference med ekstra tilfældig del, så samtidige oprettelser ikke så let får samme ID.
+- Det oprindelige aftaleindhold gemmes som et struktureret snapshot ved oprettelsen: reference, tidspunkt, profilreference, modtager, metode, type, beskrivelse, betingelser, gyldighed og delte grænser.
+- Arkivet har en særskilt fold-ud-visning af det oprindelige aftaleindhold. Det er adskilt fra senere status/hændelser.
+- Hændelsesloggen gemmer også hændelsestype, status på tidspunktet, reference og en lokal demo-aktør.
+- Svar, tilbagekaldelse, udløb og forslag/accept af ændret gyldighed registreres med tydeligere hændelsesmetadata og tidsstempler.
+- JSON-eksport af historikken omfatter nu samtlige demo-poster, oprindeligt snapshot og hændelseslog – ikke kun en flad liste over hændelser.
+- Udskriftsdokumentet viser version 10.8.
+- App- og service worker-cache er versionsopdateret.
 
-TEST
-1. Upload alle filer fra ZIP-filen til roden af dit GitHub-repository og vælg Commit changes.
-2. Åbn appen og gå til Min profil. Udfyld navn og bruger-ID, vælg fx "Gift", og gem profilen.
-3. Gå til Intimt 18+, bekræft 18+-demofeltet, udfyld en demo-modtager, vælg mindst ét aftalepunkt og markér frivillighed.
-4. Tryk Opret intim demo-anmodning. Bekræftelsesdialogen for civilstand skal vises. Vælg Ja.
-5. Modtagerens visning skal først vise civilstandsoplysningen. Vælg "Ja, vis samtykket" for at se detaljerne.
-6. Gentag med "Ønsker ikke at oplyse" eller tom civilstand. Modtageren skal se "Denne bruger har ikke oplyst sin civilstand."
-7. Test også "Ugift / Single": afsenderadvarslen vises ikke, men modtageren får oplysningen som selvoplyst.
-8. Test almindelige samtykker og de øvrige eksisterende sider for at kontrollere, at 8.3-funktionerne fortsat virker.
+Bevarede funktioner:
+Privat- og virksomhedsprofiler, profilskift, almindelige samtykker, Intimt 18+, grænser og præferenceafkrydsninger, demo-profilerne Sofie og Mikkel, arkiv, søgning, deling/team, organisationer, SOS, profiladvarsler fra 10.5 og navigationen fra 10.4.1.
 
-VIGTIGE BEGRÆNSNINGER
-Dette er fortsat kun en frontend-testprototype. Data gemmes lokalt i browseren. Der er ingen synkronisering mellem personer/enheder, sikker backend, rigtig modtager-notifikation, MitID-integration, reel identitets- eller alderskontrol eller manipulationssikker hændelseslog.
-Modtagerens forvisning er derfor kun en lokal demonstration. Den sender ikke oplysninger sikkert til en anden person.
-Profilverificering og aldersverificering er ikke implementeret; profilen viser fortsat, at oplysningerne ikke er verificeret.
-En lokal registrering er ikke juridisk dokumentation eller garanti for bevisværdi. Et tryk på "Ja" er ikke i sig selv bevis for utroskab, juridisk gyldigt samtykke eller samtykke til seksuel aktivitet.
-Brug kun opdigtede testoplysninger. Indtast ikke CPR-numre, følsomme oplysninger eller rigtige intime aftaler.
+Vigtigt:
+Dette er fortsat en lokal browserprototype. Snapshot og historik kan ikke betragtes som manipulationssikker eller juridisk dokumentation. Data deles ikke mellem enheder og er ikke beskyttet af serverbaseret adgangskontrol. MitID, sikker serverlogin, rigtige invitationer, fælles organisationsdata og reelle notifikationer er ikke implementeret. Brug kun opdigtede testdata – ikke rigtige eller følsomme samtykker.
 
-FØR EN RIGTIG LANCERING
-Der skal udvikles en sikker backend med separate konti, server-side adgangskontrol, sikker modtagerlevering, autentificering, alderssikring, dataminimering, slette- og opbevaringsfrister samt en sikker og dokumenteret hændelseslog.
-Civilstandsoplysninger og oplysninger knyttet til Intimt 18+ kræver en konkret GDPR-vurdering, herunder vurdering af behandlingsgrundlag og eventuel behandling af særlige kategorier af personoplysninger. Få juridisk og sikkerhedsfaglig rådgivning før reel brug.
-Identitetskontrol, MitID, civilstandsverificering og aldersverificering er ikke inkluderet i denne version.
+Testforslag:
+1. Opret et almindeligt demo-samtykke, og kontrollér reference og oprettelseshistorik i arkivet.
+2. Åbn “Se oprindeligt aftaleindhold” og kontrollér modtager, type, beskrivelse, betingelser og gyldighed.
+3. Simulér modtagers accept eller afvisning; kontrollér at hændelsen og status vises i loggen.
+4. Tilbagekald en accepteret demo-aftale; kontrollér at tilbagekaldelsen tilføjes uden at overskrive det oprindelige snapshot.
+5. Foreslå en ændret gyldighed og simulér accept; kontrollér at ændringshændelser vises.
+6. Udskriv/gem PDF og eksportér JSON-historikken; kontrollér at reference og oprindeligt indhold er med.
+7. Test både computer og telefon, og genindlæs med Ctrl+F5 hvis browseren viser gammel kode.
+
+Teknisk kontrol udført:
+- JavaScript syntakstjek med node --check.
+- ZIP-struktur og filintegritet kontrolleret.
+- Ingen fuld browser-/mobiltest udført af assistenten; brugerens test er nødvendig.
 
 
-MITsamtykke 9.0.1 – sikker navigation
-- Appens Tilbage-knap fra Intimt 18+ og anmodningsvisningen går nu til forsiden.
-- Når Intimt 18+ åbnes igen, starter området forfra ved aldersbekræftelsen.
-- En tidligere aktiv anmodning genåbnes ikke via appens interne tilbage-/frem-navigation.
-- Dette er fortsat en lokal frontend-prototype; det er ikke en erstatning for serverbaseret adgangskontrol.
+MIT SAMTYKKE 10.8 – INVITATIONER OG DELING
+- Invitationssiden er nu synlig direkte i hovedmenuen som “Invitationer”.
+- Knapperne og vejledningen viser tydeligt rækkefølgen: opret invitation, kopiér link, del link.
+- Invitationslink indeholder en læsbar invitationsvisning med afsendernavn, valgfri modtager og formål.
+- QR-kode kan bruges til at åbne samme invitationslink.
+- Modtageren kan afvise eller fortsætte uden at afvisning kræver en begrundelse.
+- At åbne eller fortsætte fra invitationen er ikke accept af samtykke.
+- VIGTIGT: Dette er stadig en lokal prototype. Der er ingen server, login-baseret modtageridentifikation, fælles database eller tilbagemelding til afsenderen. Modtagerens afvisning er kun lokal på den enhed. Linkets indhold er ikke krypteret; del aldrig følsomme oplysninger i invitationsformålet. QR-koden genereres via en ekstern QR-tjeneste.
 
 
-MitSamtykke 9.2 – navigation og slutdato
-- Browser-/telefonens tilbage-navigation fra den oprettede samtykkevisning føres til forsiden og genåbner ikke den tidligere anmodning via appens visning.
-- "Angivet slutdato" viser nu et datofelt i almindeligt samtykke, Intimt 18+ og organisationsanmodninger.
-- Slutdato er påkrævet, når denne mulighed vælges, og datoer før dags dato afvises.
-- Stadig en lokal frontend-prototype; sikker serverbaseret adgangskontrol og dokumentation kræver backend.
+10.8: Invitationer er flyttet frem i hovedmenuen og fremhævet på forsiden med både en genvejsknap og et særskilt kort. Deling og QR-kode fungerer fortsat som lokal demo; invitationer synkroniseres ikke via en server.
+
+
+MIT SAMTYKKE 10.9 – DATA & PRIVATLIV
+- Nyt menupunkt under “Min profil & tryghed”: Data & privatliv.
+- Brugeren kan eksportere alle lokale MitSamtykke-data (localStorage-nøgler med ms-præfiks) til JSON.
+- Brugeren kan slette lokale MitSamtykke-data fra den aktuelle browser/enhed efter en tydelig bekræftelse.
+- Sletning fjerner ikke data på andre enheder og er ikke en serverbaseret kontosletning.
+- Siden forklarer tydeligt lokal lagring og anbefaler kun opdigtede testdata.
+- Cacheversion opdateret til 10.9.
+
+Teknisk kontrol: JavaScript-syntaks og ZIP-integritet kontrolleret. Ingen fuld browsertest udført.
+
+
+MIT SAMTYKKE 10.10 – VERSIONSOPRYDNING
+- Versionsnummeret er nu ens i sidens titel, manifest, bundtekst, dataeksport, historikeksport og nye aftalesnapshots.
+- Rettet ældre synlige 10.6-versionshenvisninger i brugerfladen.
+- Service worker-cache og app.js-cacheparameter er opdateret for at mindske risikoen for, at browseren viser ældre filer.
+- Ingen samtykke- eller profildata slettes eller ændres af versionsoprydningen.
+
+Næste tekniske fase: forberedelse af en rigtig serverløsning. Den kræver valg og opsætning af backend, sikker autentifikation, serverbaseret adgangskontrol, kryptering, backup, logning og databeskyttelsesgennemgang. 10.10 er fortsat en lokal prototype og implementerer ikke disse serverfunktioner.
+
+Teknisk kontrol: JavaScript-syntaks og ZIP-integritet kontrolleret. Ingen fuld browser-/mobiltest udført af assistenten.
+
+
+MIT SAMTYKKE 11.0 – TEKNISK GRUNDSTRUKTUR
+- Versionsnummeret er opdateret konsekvent til 11.0 i brugerflade, manifest, eksport, udskrift og service worker-cache.
+- Tilføjet TEKNISK_GRUNDSTRUKTUR_11.0_DA.md med anbefalet målarkitektur, datadomæner, adgangsprincipper og implementeringsfaser.
+- Tilføjet TESTPLAN_11.0_DA.md med regressionstest og sikkerhedskrav før en backendpilot.
+- Anbefalet kandidatspor: Supabase (PostgreSQL, Auth og privat Storage), men ingen tjeneste er oprettet eller tilsluttet.
+- Den eksisterende app er fortsat en lokal browserprototype. Ingen serverlogin, central database, synkronisering eller serverbaseret adgangskontrol er implementeret.
+- Ingen lokale brugerdata migreres eller slettes af denne version.
+
+Teknisk kontrol: JavaScript-syntaks, versionshenvisninger, manifest-JSON og ZIP-integritet kontrolleres. Ingen fuld browser-/mobiltest eller sikkerhedstest er udført.
