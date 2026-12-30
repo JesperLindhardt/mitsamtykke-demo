@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#251b2d">
-<title>MitSamtykke 10.7.1</title>
+<title>MitSamtykke 10.8</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
-<style>input[type="date"]{display:block;width:100%;min-height:44px;padding:10px;border:1px solid var(--line,#ccc);border-radius:10px;font:inherit;background:var(--surface,#fff);color:inherit;margin-top:6px}</style><style>input[type=date]{display:block;width:100%;min-height:46px;padding:10px;border:1px solid #c9c1ce;border-radius:10px;font:inherit;background:#fff;color:#222;margin-top:8px;cursor:pointer}label[id$="DateWrap"]{margin-top:12px}</style></head>
+<style>input[type="date"]{display:block;width:100%;min-height:44px;padding:10px;border:1px solid var(--line,#ccc);border-radius:10px;font:inherit;background:var(--surface,#fff);color:inherit;margin-top:6px}</style><style>input[type=date]{display:block;width:100%;min-height:46px;padding:10px;border:1px solid #c9c1ce;border-radius:10px;font:inherit;background:#fff;color:#222;margin-top:8px;cursor:pointer}label[id$="DateWrap"]{margin-top:12px}</style><style>
+#nav button.navPrimary{font-weight:750;border:1px solid var(--accent,#8b5a82);background:var(--surface,#fff);box-shadow:0 2px 8px rgba(37,27,45,.10)}
+.inviteFeatured{border:2px solid var(--accent,#8b5a82);background:linear-gradient(135deg,rgba(139,90,130,.10),rgba(255,255,255,.96))}
+@media (max-width:700px){#nav button.navPrimary{margin-top:4px}}
+</style>
+</head>
 <body>
 <header class="top">
   <a class="brand" href="#" onclick="showPage('home');return false"><span class="mark">M</span><span>MitSamtykke<small>RESPEKT · FRIVILLIGHED · TYDELIGHED</small></span></a>
@@ -13,9 +18,9 @@
   <nav id="nav" aria-label="Hovedmenu">
     <button class="active" data-page="home" onclick="showPage('home')">Forside</button>
     <button data-page="create" onclick="showPage('create')">Opret samtykke</button>
+    <button class="navPrimary" data-page="workspace" onclick="showPage('workspace')">♡ Invitationer</button>
     <button data-page="archive" onclick="showPage('archive')">Mit arkiv</button>
     <button data-page="intimate" onclick="showPage('intimate')">Intimt 18+</button>
-    <button data-page="workspace" onclick="showPage('workspace')">Invitationer</button>
     <details class="navGroup"><summary>Min profil &amp; tryghed</summary><div class="navSubmenu">
       <button data-page="profile" onclick="showPage('profile')">Min profil</button>
       <button data-page="boundaries" onclick="showPage('boundaries')">Mine grænser</button>
@@ -32,10 +37,11 @@
   <div class="hero"><div class="eyebrow">ET TRYGT STED AT STARTE</div>
     <h1>Det skal være trygt<br>at sige <em>ja</em>.<br>Og trygt at sige <em>nej</em>.</h1>
     <p>MitSamtykke hjælper mennesker med at tale tydeligt om aftaler, ønsker og grænser. Et samtykke er frivilligt, konkret og kan altid trækkes tilbage.</p>
-    <div class="actions"><button class="primary" onclick="showPage('create')">Opret almindeligt samtykke →</button><button class="quiet" onclick="showPage('boundaries')">Se mine grænser</button></div>
+    <div class="actions"><button class="primary" onclick="showPage('create')">Opret almindeligt samtykke →</button><button class="quiet" onclick="showPage('workspace')">♡ Invitér en anden</button><button class="quiet" onclick="showPage('boundaries')">Se mine grænser</button></div>
     <small>En aftale erstatter aldrig dialog. Spørg, lyt og respekter et nej.</small>
   </div>
   <div class="grid">
+    <article class="tile inviteFeatured" onclick="showPage('workspace')"><b class="symbol">↗</b><h2>Invitationer</h2><p>Invitér en anden person med et link eller en QR-kode. Modtageren bestemmer selv, om vedkommende vil gå videre.</p><span>Opret invitation →</span></article>
     <article class="tile featured" onclick="showPage('create')"><b class="symbol">✓</b><h2>Almindeligt samtykke</h2><p>Lav en tydelig aftale om en aktivitet, et billede, en tilladelse eller en anden konkret situation.</p><span>Kom i gang →</span></article>
     <article class="tile dark" onclick="showPage('intimate')"><b class="pill">KUN VOKSNE · 18+</b><b class="symbol">♡</b><h2>Intimt samtykke</h2><p>Et særskilt område med fokus på respekt, frivillighed, tydelighed og egne grænser.</p><span>Læs om Intimt 18+ →</span></article>
     <article class="tile" onclick="showPage('boundaries')"><b class="symbol">◈</b><h2>Mine grænser</h2><p>Sæt ord på dine personlige grænser og det, der får dig til at føle dig tryg.</p><span>Administrér grænser →</span></article>
@@ -102,8 +108,8 @@
 </section>
 
 <section id="workspace" class="page">
- <div class="heading"><div class="eyebrow">NÆSTE SKRIDT</div><h1>Deling & team</h1>
- <p class="hint">Her kan du oprette et invitationslink eller en QR-kode. Du finder siden direkte i hovedmenuen under “Invitationer”. Dette er en demo – ikke en serverbaseret invitation.</p></div>
+ <div class="heading"><div class="eyebrow">INVITÉR OG DEL</div><h1>Invitationer</h1>
+ <p class="hint">Invitér en anden person med et link eller en QR-kode. Invitationen er kun en forespørgsel – aldrig et samtykke. Modtageren vælger selv, om vedkommende vil gå videre.</p></div>
  <div class="panel">
   <h2>Opret invitation</h2>
   <p>Lav et delbart testlink eller en QR-kode, så modtageren kan læse, hvem invitationen kommer fra, og hvad den handler om. Invitationen er ikke et samtykke.</p>
