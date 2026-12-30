@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#251b2d">
-<title>MitSamtykke 10.7</title>
+<title>MitSamtykke 10.7.1</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
 <style>input[type="date"]{display:block;width:100%;min-height:44px;padding:10px;border:1px solid var(--line,#ccc);border-radius:10px;font:inherit;background:var(--surface,#fff);color:inherit;margin-top:6px}</style><style>input[type=date]{display:block;width:100%;min-height:46px;padding:10px;border:1px solid #c9c1ce;border-radius:10px;font:inherit;background:#fff;color:#222;margin-top:8px;cursor:pointer}label[id$="DateWrap"]{margin-top:12px}</style></head>
 <body>
@@ -15,6 +15,7 @@
     <button data-page="create" onclick="showPage('create')">Opret samtykke</button>
     <button data-page="archive" onclick="showPage('archive')">Mit arkiv</button>
     <button data-page="intimate" onclick="showPage('intimate')">Intimt 18+</button>
+    <button data-page="workspace" onclick="showPage('workspace')">Invitationer</button>
     <details class="navGroup"><summary>Min profil &amp; tryghed</summary><div class="navSubmenu">
       <button data-page="profile" onclick="showPage('profile')">Min profil</button>
       <button data-page="boundaries" onclick="showPage('boundaries')">Mine grænser</button>
@@ -102,14 +103,15 @@
 
 <section id="workspace" class="page">
  <div class="heading"><div class="eyebrow">NÆSTE SKRIDT</div><h1>Deling & team</h1>
- <p class="hint">Demofunktioner til invitationer, QR-visning og organisationsroller. Ikke til rigtige eller følsomme samtykker endnu.</p></div>
+ <p class="hint">Her kan du oprette et invitationslink eller en QR-kode. Du finder siden direkte i hovedmenuen under “Invitationer”. Dette er en demo – ikke en serverbaseret invitation.</p></div>
  <div class="panel">
   <h2>Opret invitation</h2>
   <p>Lav et delbart testlink eller en QR-kode, så modtageren kan læse, hvem invitationen kommer fra, og hvad den handler om. Invitationen er ikke et samtykke.</p>
   <label>Modtagers navn (valgfrit)<input id="inviteRecipient" placeholder="Fx Forælder / deltager"></label>
   <label>Hvad handler invitationen om?<input id="invitePurpose" placeholder="Fx Fotografering på sommerlejr"></label>
   <label><input id="inviteNoPressure" type="checkbox"> Jeg bekræfter, at invitationen ikke kræver et ja, og at modtageren frit kan afslå.</label>
-  <div class="row"><button onclick="createDemoInvite()">Opret invitation</button><button class="outline" onclick="copyDemoInvite()">Kopiér link</button></div>
+  <div class="row"><button class="primary" type="button" onclick="createDemoInvite()">1. Opret invitation</button><button class="outline" type="button" onclick="copyDemoInvite()">2. Kopiér invitationslink</button></div>
+   <p class="hint">Sådan gør du: Udfyld formålet, sæt flueben i bekræftelsen, tryk “Opret invitation”, og tryk derefter “Kopiér invitationslink”. Del linket med modtageren.</p>
   <div id="inviteResult" class="notice hidden"></div>
   <div id="inviteQr" class="inviteQr hidden"><p><b>QR-kode til invitationen</b></p><img id="inviteQrImage" alt="QR-kode til invitationen"><small>QR-koden laves via en ekstern tjeneste. Linket indeholder kun invitationsoplysningerne nedenfor. Brug aldrig følsomme eller intime oplysninger her.</small></div>
  </div>
