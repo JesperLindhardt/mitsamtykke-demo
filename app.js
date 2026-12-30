@@ -122,7 +122,7 @@ function addHistory(record,event,meta={}){
 }
 function makeContentSnapshot(record){
  // Frys aftalens oprindelige indhold ved oprettelse. Senere statusændringer ændrer ikke dette snapshot.
- return {version:'10.6',reference:record.id,createdAt:record.createdAt,profile:{id:record.profileId||'',type:record.profileType||'unknown',name:record.profileName||''},recipient:record.recipient||'',recipientId:record.recipientId||'',method:record.method||'',kind:record.kind||'',detail:record.detail||'',limits:record.limits||'',expiry:record.expiry||'Ikke angivet',senderBoundaries:record.senderBoundaries||null,boundaryKind:record.boundaryKind||'',termsVersion:record.termsVersion||'10.6',senderCivilStatus:record.senderCivilStatus||'',senderHasProfilePhoto:!!record.senderHasProfilePhoto};
+ return {version:'10.10',reference:record.id,createdAt:record.createdAt,profile:{id:record.profileId||'',type:record.profileType||'unknown',name:record.profileName||''},recipient:record.recipient||'',recipientId:record.recipientId||'',method:record.method||'',kind:record.kind||'',detail:record.detail||'',limits:record.limits||'',expiry:record.expiry||'Ikke angivet',senderBoundaries:record.senderBoundaries||null,boundaryKind:record.boundaryKind||'',termsVersion:record.termsVersion||'10.10',senderCivilStatus:record.senderCivilStatus||'',senderHasProfilePhoto:!!record.senderHasProfilePhoto};
 }
 function snapshot(kind,share){if(!share)return null;let b=getBoundaries()[kind]||{};return {kind,sharedAt:new Date().toISOString(),safe:b.safe||'',limits:b.limits||'',ask:b.ask||'',sexual:kind==='intimate'?(b.sexual||{}):undefined}}
 function newRecord(data){
@@ -263,8 +263,8 @@ function removeDemoTeamMember(i){const list=getDemoTeam();list.splice(i,1);local
 function exportAuditLog(){
  const records=getRecords(),rows=[];
  records.forEach(r=>(r.history||[]).forEach(h=>rows.push({recordId:r.id,profileId:r.profileId||'',profileName:r.profileName||'',event:h.event,at:h.at||'',display:h.display||''})));
- const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),appVersion:'10.6',demo:true,notice:'Lokal prototypehistorik; ikke verificeret eller juridisk dokumentation.',records:records.map(r=>({reference:r.id,status:r.status,createdAt:r.createdAt,respondedAt:r.respondedAt,withdrawnAt:r.withdrawnAt,contentSnapshot:r.contentSnapshot||makeContentSnapshot(r),history:r.history||[]})),events:rows},null,2)],{type:'application/json'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='MitSamtykke_historik_10.6_demo.json';a.click();URL.revokeObjectURL(a.href);
+ const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),appVersion:'10.10',demo:true,notice:'Lokal prototypehistorik; ikke verificeret eller juridisk dokumentation.',records:records.map(r=>({reference:r.id,status:r.status,createdAt:r.createdAt,respondedAt:r.respondedAt,withdrawnAt:r.withdrawnAt,contentSnapshot:r.contentSnapshot||makeContentSnapshot(r),history:r.history||[]})),events:rows},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='MitSamtykke_historik_10.10_demo.json';a.click();URL.revokeObjectURL(a.href);
 }
 function renderArchive(){
  let all=getRecords();
@@ -480,10 +480,10 @@ function getMitSamtykkeStorageSnapshot(){
  return data;
 }
 function exportAllLocalData(){
- const payload={app:'MitSamtykke',version:'10.9',exportedAt:new Date().toISOString(),scope:'Lokale browserdata med nøgler, der begynder med ms',demo:true,notice:'Eksport fra lokal prototype. Ikke verificeret eller juridisk dokumentation.',data:getMitSamtykkeStorageSnapshot()};
+ const payload={app:'MitSamtykke',version:'10.10',exportedAt:new Date().toISOString(),scope:'Lokale browserdata med nøgler, der begynder med ms',demo:true,notice:'Eksport fra lokal prototype. Ikke verificeret eller juridisk dokumentation.',data:getMitSamtykkeStorageSnapshot()};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='MitSamtykke_mine_data_10.9.json';document.body.appendChild(a);a.click();a.remove();
+ a.href=url;a.download='MitSamtykke_mine_data_10.10.json';document.body.appendChild(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
  toast('Din dataeksport er hentet. Opbevar filen forsvarligt.');
 }
