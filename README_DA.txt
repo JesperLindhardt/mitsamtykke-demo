@@ -1,4 +1,4 @@
-MitSamtykke 11.0 – teknisk grundstruktur og forberedelse
+MitSamtykke 11.1 – teknisk grundstruktur og forberedelse
 
 Bygger videre på den testede MitSamtykke 10.5.
 
@@ -68,12 +68,24 @@ Næste tekniske fase: forberedelse af en rigtig serverløsning. Den kræver valg
 Teknisk kontrol: JavaScript-syntaks og ZIP-integritet kontrolleret. Ingen fuld browser-/mobiltest udført af assistenten.
 
 
-MIT SAMTYKKE 11.0 – TEKNISK GRUNDSTRUKTUR
-- Versionsnummeret er opdateret konsekvent til 11.0 i brugerflade, manifest, eksport, udskrift og service worker-cache.
-- Tilføjet TEKNISK_GRUNDSTRUKTUR_11.0_DA.md med anbefalet målarkitektur, datadomæner, adgangsprincipper og implementeringsfaser.
-- Tilføjet TESTPLAN_11.0_DA.md med regressionstest og sikkerhedskrav før en backendpilot.
+MIT SAMTYKKE 11.1 – TEKNISK GRUNDSTRUKTUR
+- Versionsnummeret er opdateret konsekvent til 11.1 i brugerflade, manifest, eksport, udskrift og service worker-cache.
+- Tilføjet TEKNISK_GRUNDSTRUKTUR_11.1_DA.md med anbefalet målarkitektur, datadomæner, adgangsprincipper og implementeringsfaser.
+- Tilføjet TESTPLAN_11.1_DA.md med regressionstest og sikkerhedskrav før en backendpilot.
 - Anbefalet kandidatspor: Supabase (PostgreSQL, Auth og privat Storage), men ingen tjeneste er oprettet eller tilsluttet.
 - Den eksisterende app er fortsat en lokal browserprototype. Ingen serverlogin, central database, synkronisering eller serverbaseret adgangskontrol er implementeret.
 - Ingen lokale brugerdata migreres eller slettes af denne version.
 
 Teknisk kontrol: JavaScript-syntaks, versionshenvisninger, manifest-JSON og ZIP-integritet kontrolleres. Ingen fuld browser-/mobiltest eller sikkerhedstest er udført.
+
+
+MIT SAMTYKKE 11.1 – FØRSTE BACKENDTRIN (UDVIKLING)
+- Versionsnummer opdateret til 11.1 i titel, bundtekst, manifest, eksport og service worker-cache.
+- Tilføjet `supabase/001_profiles_dev.sql`: en minimal udviklingstabel til kontoejerens visningsnavn/profiltype med RLS-politikker, der begrænser adgang til egen række.
+- Tilføjet `SUPABASE_OPSTART_11.1_DA.md` med trin til separat udviklingsprojekt og test af to brugeres adgangsisolering.
+- Ingen Supabase-instans er oprettet eller tilsluttet af denne ZIP. Ingen loginformular, cloud-synkronisering eller datamigrering er implementeret.
+- Ingen grænser, civilstand, billeder, invitationer eller samtykker gemmes i backend i dette trin.
+- Brug kun opdigtede testkonti og testdata. Kør SQL kun i et separat udviklingsprojekt.
+- Secret/service-role-nøgler må aldrig lægges i browserkode eller GitHub.
+
+Teknisk kontrol: JavaScript-syntaks, manifest-JSON, versionshenvisninger og ZIP-integritet kontrolleres. SQL er gennemgået statisk, men ikke kørt mod en Supabase-instans. Ingen browser-, integration- eller penetrationstest udført.
