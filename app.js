@@ -217,24 +217,37 @@ function removeRecordImage(id){
 }
 
 let activeDemoInvite=null;
+function encodeInvitePayload(obj){const bytes=new TextEncoder().encode(JSON.stringify(obj));let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function decodeInvitePayload(token){try{let b=token.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const bin=atob(b),bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))}catch(e){return null}}
 function createDemoInvite(){
  const purpose=($('invitePurpose')?.value||'').trim();
- if(!purpose){toast('Skriv et formål til invitationen.');return}
- const token='DEMO-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,7).toUpperCase();
- const url=location.origin+location.pathname+'#demo-invite='+encodeURIComponent(token);
- activeDemoInvite={token,url,recipient:($('inviteRecipient')?.value||'').trim(),purpose,createdAt:new Date().toISOString()};
- try{localStorage.setItem('ms103_invite_'+token,JSON.stringify(activeDemoInvite))}catch(e){}
+ if(!purpose){toast('Skriv, hvad invitationen handler om.');return}
+ if(!$('inviteNoPressure')?.checked){toast('Bekræft, at modtageren frit kan afslå invitationen.');return}
+ const profile=getActiveProfile()||{};
+ const payload={version:1,id:'INV-'+Date.now().toString(36).toUpperCase(),sender:profile.name||'En MitSamtykke-bruger',recipient:($('inviteRecipient')?.value||'').trim(),purpose,createdAt:new Date().toISOString()};
+ const token=encodeInvitePayload(payload);const url=location.origin+location.pathname+'#invite='+token;
+ activeDemoInvite={...payload,url};
  $('inviteResult').classList.remove('hidden');
- $('inviteResult').innerHTML='<b>Demoinvitation oprettet</b><br>'+escapeHtml(purpose)+'<br><code>'+escapeHtml(url)+'</code><br><small>Kun en lokal demo-reference – modtagerens enhed kan ikke hente aftalen endnu.</small>';
+ $('inviteResult').innerHTML='<b>Invitation oprettet</b><br>Fra: '+escapeHtml(payload.sender)+'<br>'+(payload.recipient?'Til: '+escapeHtml(payload.recipient)+'<br>':'')+'Formål: '+escapeHtml(payload.purpose)+'<br><code>'+escapeHtml(url)+'</code><br><small>Del linket eller QR-koden. Det er en demo-invitation – den opretter ikke en delt aftale eller sender modtagerens svar tilbage.</small>';
  $('inviteQr').classList.remove('hidden');
  $('inviteQrImage').src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+encodeURIComponent(url);
  toast('Demoinvitation oprettet.');
 }
 async function copyDemoInvite(){
  if(!activeDemoInvite){toast('Opret først en invitation.');return}
- try{await navigator.clipboard.writeText(activeDemoInvite.url);toast('Demolink kopieret.')}
- catch(e){prompt('Kopiér demolinket:',activeDemoInvite.url)}
+ try{await navigator.clipboard.writeText(activeDemoInvite.url);toast('Invitationslink kopieret.')}
+ catch(e){prompt('Kopiér invitationslinket:',activeDemoInvite.url)}
 }
+function openInviteFromHash(){
+ const match=location.hash.match(/^#invite=(.+)$/);if(!match)return false;
+ const data=decodeInvitePayload(decodeURIComponent(match[1]));
+ const box=$('inviteLandingContent');
+ if(!data||data.version!==1||!data.purpose){box.innerHTML='<h2>Invitationen kunne ikke læses</h2><p>Linket er ugyldigt eller beskadiget. Bed afsenderen om et nyt link.</p>';}
+ else {activeDemoInvite=data;box.innerHTML='<h2>Invitation fra '+escapeHtml(data.sender||'MitSamtykke-bruger')+'</h2>'+(data.recipient?'<p><b>Invitationen er tiltænkt:</b> '+escapeHtml(data.recipient)+'</p>':'')+'<p><b>Formål:</b><br>'+escapeHtml(data.purpose)+'</p><p><b>Reference:</b> '+escapeHtml(data.id||'Demo')+'</p><small>Oprettet: '+escapeHtml(fmtDate(data.createdAt))+'</small><p>Du kan læse invitationen uden at acceptere den. Afsenderen får ikke besked om, at du har åbnet linket.</p>';}
+ renderPage('invite');pageStack=['invite'];return true;
+}
+function declineInviteLocally(){if($('inviteLandingContent'))$('inviteLandingContent').innerHTML+='<div class="notice">Du har valgt nej tak i denne visning. Der sendes ingen besked til afsenderen i prototypen.</div>';toast('Invitationen er afvist i denne lokale visning.');}
+function continueFromInvite(){if(!getSavedProfiles().length){showPage('profile');toast('Opret din profil for at fortsætte.');return}showPage('home');toast('Du kan nu bruge MitSamtykke. Invitationen er ikke accepteret.');}
 function getDemoTeam(){try{return JSON.parse(localStorage.getItem('ms103_team')||'[]')}catch(e){return []}}
 function addDemoTeamMember(){
  const name=($('teamName')?.value||'').trim(),role=$('teamRole')?.value||'Medarbejder';
@@ -449,3 +462,6 @@ if(!getSavedProfiles().length){profileOnboardingGuard();toast('Velkommen! Opret 
   toggleExpiryDate(id,wrap,date);
  }
 });
+
+// Vis modtagerens invitationsside, hvis appen åbnes via et invitationslink.
+if(location.hash.startsWith('#invite=')){openInviteFromHash();}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#251b2d">
-<title>MitSamtykke 10.6</title>
+<title>MitSamtykke 10.7</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
 <style>input[type="date"]{display:block;width:100%;min-height:44px;padding:10px;border:1px solid var(--line,#ccc);border-radius:10px;font:inherit;background:var(--surface,#fff);color:inherit;margin-top:6px}</style><style>input[type=date]{display:block;width:100%;min-height:46px;padding:10px;border:1px solid #c9c1ce;border-radius:10px;font:inherit;background:#fff;color:#222;margin-top:8px;cursor:pointer}label[id$="DateWrap"]{margin-top:12px}</style></head>
 <body>
@@ -91,17 +91,27 @@
 </section>
 
 
+
+<section id="invite" class="page">
+ <div class="heading"><div class="eyebrow">DU HAR MODTAGET EN INVITATION</div><h1>Du bestemmer selv</h1><p class="hint">Det er helt frivilligt at gå videre. Du behøver ikke forklare, hvis du siger nej.</p></div>
+ <div class="panel" id="inviteLandingContent"><p>Indlæser invitation …</p></div>
+ <div class="notice">At åbne eller læse en invitation betyder ikke, at du har givet samtykke. Et eventuelt samtykke skal gives særskilt, konkret og frivilligt.</div>
+ <div class="actions"><button class="outline danger" type="button" onclick="declineInviteLocally()">Nej tak – afvis invitationen</button><button class="primary" type="button" onclick="continueFromInvite()">Fortsæt til MitSamtykke</button></div>
+ <p class="hint" id="inviteResponseNote">Dette er en lokal prototype. Dit valg sendes ikke tilbage til afsenderen.</p>
+</section>
+
 <section id="workspace" class="page">
  <div class="heading"><div class="eyebrow">NÆSTE SKRIDT</div><h1>Deling & team</h1>
  <p class="hint">Demofunktioner til invitationer, QR-visning og organisationsroller. Ikke til rigtige eller følsomme samtykker endnu.</p></div>
  <div class="panel">
-  <h2>Opret demo-invitation</h2>
-  <p>Lav et testlink, som viser den planlagte modtagerrejse. Linket opretter ikke en sikker, delt aftale mellem enheder.</p>
+  <h2>Opret invitation</h2>
+  <p>Lav et delbart testlink eller en QR-kode, så modtageren kan læse, hvem invitationen kommer fra, og hvad den handler om. Invitationen er ikke et samtykke.</p>
   <label>Modtagers navn (valgfrit)<input id="inviteRecipient" placeholder="Fx Forælder / deltager"></label>
-  <label>Formål<input id="invitePurpose" placeholder="Fx Fotografering på sommerlejr"></label>
+  <label>Hvad handler invitationen om?<input id="invitePurpose" placeholder="Fx Fotografering på sommerlejr"></label>
+  <label><input id="inviteNoPressure" type="checkbox"> Jeg bekræfter, at invitationen ikke kræver et ja, og at modtageren frit kan afslå.</label>
   <div class="row"><button onclick="createDemoInvite()">Opret invitation</button><button class="outline" onclick="copyDemoInvite()">Kopiér link</button></div>
   <div id="inviteResult" class="notice hidden"></div>
-  <div id="inviteQr" class="inviteQr hidden"><p><b>QR-kode til testlink</b></p><img id="inviteQrImage" alt="QR-kode til demoinvitation"><small>QR-koden genereres af en ekstern QR-tjeneste. Brug kun ufølsomme testlinks.</small></div>
+  <div id="inviteQr" class="inviteQr hidden"><p><b>QR-kode til invitationen</b></p><img id="inviteQrImage" alt="QR-kode til invitationen"><small>QR-koden laves via en ekstern tjeneste. Linket indeholder kun invitationsoplysningerne nedenfor. Brug aldrig følsomme eller intime oplysninger her.</small></div>
  </div>
  <div class="panel">
   <h2>Organisationsroller – demo</h2>
@@ -210,6 +220,6 @@
 </main>
 <footer><span>MitSamtykke 10.6 · Testprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=1060"></script>
+<script src="app.js?v=1070"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body></html>
