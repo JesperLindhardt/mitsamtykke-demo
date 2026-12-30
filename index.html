@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#251b2d">
-<title>MitSamtykke 11.1</title>
+<title>MitSamtykke 11.2</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
 <style>input[type="date"]{display:block;width:100%;min-height:44px;padding:10px;border:1px solid var(--line,#ccc);border-radius:10px;font:inherit;background:var(--surface,#fff);color:inherit;margin-top:6px}</style><style>input[type=date]{display:block;width:100%;min-height:46px;padding:10px;border:1px solid #c9c1ce;border-radius:10px;font:inherit;background:#fff;color:#222;margin-top:8px;cursor:pointer}label[id$="DateWrap"]{margin-top:12px}</style><style>
 #nav button.navPrimary{font-weight:750;border:1px solid var(--accent,#8b5a82);background:var(--surface,#fff);box-shadow:0 2px 8px rgba(37,27,45,.10)}
@@ -105,7 +105,7 @@
  <div class="heading"><div class="eyebrow">DATA &amp; PRIVATLIV</div><h1>Mine data</h1><p>Få overblik over de oplysninger, denne prototype gemmer på din enhed.</p></div>
  <div class="panel">
   <h2>Sådan opbevares dine data</h2>
-  <p>MitSamtykke 11.1 er fortsat en lokal prototype. Profil, grænser, demo-aftaler og organisationsoplysninger gemmes i browserens lokale lager på denne enhed. De synkroniseres ikke automatisk med andre enheder.</p>
+  <p>MitSamtykke 11.2 er fortsat en lokal prototype. Profil, grænser, demo-aftaler og organisationsoplysninger gemmes i browserens lokale lager på denne enhed. De synkroniseres ikke automatisk med andre enheder.</p>
   <div class="notice"><strong>Brug kun opdigtede testoplysninger.</strong> Lokal lagring er ikke det samme som en sikker, serverbaseret konto. Andre med adgang til denne browser eller enheden kan muligvis få adgang til oplysningerne.</div>
   <hr>
   <h2>Eksportér dine lokale appdata</h2>
@@ -159,7 +159,7 @@
   <div class="notice"><strong>Status og dokumentation:</strong> Manglende svar er altid kun “Afventer svar” – aldrig et ja. Accepterede demo-aftaler kan trækkes tilbage. Du kan udskrive en oversigt og vælge “Gem som PDF”.</div>
   <div class="archiveTools panel"><label>Søg i arkivet<input id="archiveSearch" type="search" placeholder="Søg på profilnavn, profil-ID, modtager, dato, type, reference eller beskrivelse" oninput="renderArchive()"></label><label>Vis profil<select id="archiveProfileType" onchange="renderArchive()"><option value="all">Alle profiler</option><option value="private">Privatperson</option><option value="business">Virksomhed / organisation</option><option value="unknown">Ældre samtykker uden profil</option></select></label><label>Filtrér status<select id="archiveStatus" onchange="renderArchive()"><option value="">Alle statusser</option><option>Afventer svar – demo</option><option>Accepteret – demo</option><option>Afvist – demo</option><option>Tilbagekaldt – demo</option><option>Udløbet – demo</option></select></label><label>Samtykketype<select id="archiveKind" onchange="renderArchive()"><option value="">Alle typer</option><option value="ordinary">Almindelige samtykker</option><option value="intimate">Intimt 18+</option></select></label><p id="archiveProfileCounts" class="hint"></p><p class="hint">Filtrene ændrer kun visningen – de sletter eller ændrer ikke arkivposter.</p></div><div class="archiveColumns"><div><h2>Afsenderens arkiv</h2><div id="senderRecords" class="records"></div></div><div><h2>Modtagerens arkiv</h2><div id="receiverRecords" class="records"></div></div></div>
   <section class="panel expiredPanel"><h2>Udløbne samtykker</h2><p class="hint">Aftaler, hvis angivne slutdato er passeret. De flyttes hertil, men slettes ikke. Hændelsesloggen bevares.</p><div id="expiredRecords" class="records"></div></section>
-  <div class="panel privacyPanel"><h2>Data og privatliv i testversionen</h2><p>Version 11.1 gemmer testdata lokalt i den browser, du bruger. Andre enheder kan ikke se dem. Brug kun opdigtede testoplysninger – ikke CPR-numre, følsomme oplysninger eller rigtige intime aftaler.</p><p>Der er endnu ingen automatisk sletning, sikker cloudlagring eller fælles brugeradgang. I en rigtig løsning skal opbevaringsperioder, adgang, eksport og sletning fastlægges og gennemgås juridisk.</p></div>
+  <div class="panel privacyPanel"><h2>Data og privatliv i testversionen</h2><p>Version 11.2 gemmer testdata lokalt i den browser, du bruger. Andre enheder kan ikke se dem. Brug kun opdigtede testoplysninger – ikke CPR-numre, følsomme oplysninger eller rigtige intime aftaler.</p><p>Der er endnu ingen automatisk sletning, sikker cloudlagring eller fælles brugeradgang. I en rigtig løsning skal opbevaringsperioder, adgang, eksport og sletning fastlægges og gennemgås juridisk.</p></div>
   <button class="outline danger" onclick="clearArchive()">Slet demoarkiv</button>
 </section>
 
@@ -214,7 +214,13 @@
   </div>
 </section>
 
-<section id="profile" class="page"><div class="heading"><div class="eyebrow">DIN PROFIL</div><h1>Min profil</h1><p>Opret og vedligehold dine profiler. Du kan have én privatprofil og én virksomheds-/organisationsprofil.</p></div><div class="panel"><div id="profileSwitcher" class="profileSwitcher"></div><hr>
+<section id="profile" class="page"><div class="heading"><div class="eyebrow">DIN PROFIL</div><h1>Min profil</h1><p>Opret og vedligehold dine profiler. Du kan have én privatprofil og én virksomheds-/organisationsprofil.</p></div><div class="panel"><div class="backendCard" style="border:1px solid var(--line,#ddd);border-radius:14px;padding:16px;margin-bottom:18px;background:var(--surface,#fff)">
+<h2>Supabase – testlogin</h2><p class="hint">Dette er første, afgrænsede backendtest. Login bruger Supabase Auth. Kun visningsnavn og profiltype gemmes i den beskyttede testtabel – ikke grænser, civilstand, billeder eller samtykker.</p>
+<div id="sbStatus" class="notice" role="status">Kontrollerer backendforbindelse…</div>
+<div id="sbAuthForms"><label>E-mail til testkonto<input id="sbEmail" type="email" autocomplete="email" placeholder="test@example.com"></label><label>Adgangskode<input id="sbPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Mindst 8 tegn"></label><div class="actions"><button class="primary" type="button" onclick="msSignUp()">Opret testkonto</button><button class="quiet" type="button" onclick="msSignIn()">Log ind</button></div></div>
+<div id="sbLoggedIn" class="hidden"><p id="sbUserLabel"></p><button class="quiet" type="button" onclick="msSignOut()">Log ud</button></div>
+<p class="hint">Brug kun en opdigtet testkonto. Aktivér e-mailbekræftelse i Supabase. Del aldrig adgangskoder eller Secret keys.</p>
+</div><div id="profileSwitcher" class="profileSwitcher"></div><hr>
 <label>Profiltype<select id="profileType" onchange="toggleProfileType()"><option value="private">Privatperson</option><option value="business">Virksomhed / organisation</option></select></label>
 <div id="privateProfileFields">
 <label>Fulde navn<input id="profileName" placeholder="Dit navn"></label>
@@ -246,8 +252,11 @@
 <article class="help"><h2>Trusler og chikane</h2><p>Information og rådgivning.</p><a href="https://stopchikane.nu/" target="_blank" rel="noopener">StopChikane ↗</a></article>
 </div></section>
 </main>
-<footer><span>MitSamtykke 11.1 · Testprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
+<footer><span>MitSamtykke 11.2 · Testprototype</span><span>Respekt · Frivillighed · Tydelighed</span></footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=1101"></script>
+<script src="supabase-config.js?v=1120"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-auth.js?v=1120"></script>
+<script src="app.js?v=1120"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body></html>
